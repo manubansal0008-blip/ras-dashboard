@@ -68,9 +68,10 @@ var MN = {"head":{"en":{"title":"RAS Mains 2026: New Syllabus Items","sub":"RPSC
     try {
       var a = document.querySelector('#nav [data-v="mains"]');
       if (a && !a.__mnOpen) {
-        var c = a.cloneNode(true); c.__mnOpen = 1;
-        c.classList.remove('locked'); c.removeAttribute('aria-disabled'); c.setAttribute('href', AW); c.removeAttribute('data-v');
-        freeBadge(c); a.parentNode.replaceChild(c, a);
+        var c = document.createElement('button'); c.type = 'button'; c.__mnOpen = 1; c.setAttribute('data-aw', '1');
+        c.innerHTML = a.innerHTML; freeBadge(c);
+        c.addEventListener('click', function (e) { e.preventDefault(); location.href = AW; });
+        a.parentNode.replaceChild(c, a);
       }
       [].forEach.call(document.querySelectorAll('#view-home .tile'), function (t) {
         if (!/Answer Writing|उत्तर लेखन/i.test(t.textContent) || t.__mnOpen) return;
