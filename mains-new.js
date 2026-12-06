@@ -57,6 +57,36 @@ var MN = {"head":{"en":{"title":"RAS Mains 2026: New Syllabus Items","sub":"RPSC
       b.onclick = function () { FILTER = b.getAttribute('data-f'); render(); };
     });
   }
+  // Answer Writing Practice: open for everyone (links to the free /mains-answers/ page)
+  var AW = '/mains-answers/';
+  function freeBadge(el) {
+    [].forEach.call(el.querySelectorAll('.badge.pro, .badge'), function (b) {
+      if (/PRO|🔒/.test(b.textContent)) { b.textContent = 'FREE'; b.className = 'badge'; b.style.cssText = 'background:#1f8a4c;color:#fff'; }
+    });
+  }
+  function openAW() {
+    try {
+      var a = document.querySelector('#nav [data-v="mains"]');
+      if (a && !a.__mnOpen) {
+        var c = a.cloneNode(true); c.__mnOpen = 1;
+        c.classList.remove('locked'); c.removeAttribute('aria-disabled'); c.setAttribute('href', AW); c.removeAttribute('data-v');
+        freeBadge(c); a.parentNode.replaceChild(c, a);
+      }
+      [].forEach.call(document.querySelectorAll('#view-home .tile'), function (t) {
+        if (!/Answer Writing|उत्तर लेखन/i.test(t.textContent) || t.__mnOpen) return;
+        var c = t.cloneNode(true); c.__mnOpen = 1; c.classList.remove('locked'); c.style.cursor = 'pointer';
+        freeBadge(c); c.addEventListener('click', function () { location.href = AW; });
+        t.parentNode.replaceChild(c, t);
+      });
+      var p = document.getElementById('botsheet-panel');
+      if (p) [].forEach.call(p.querySelectorAll('.sh-item'), function (it) {
+        if (!/botGo\('mains'\)/.test(it.getAttribute('onclick') || '') || it.__mnOpen) return;
+        it.__mnOpen = 1; it.removeAttribute('onclick'); it.classList.remove('locked');
+        freeBadge(it); [].forEach.call(it.querySelectorAll('*'), function (x) { if (/^\s*🔒\s*PRO\s*$/.test(x.textContent)) x.textContent = 'FREE'; });
+        it.onclick = function () { location.href = AW; };
+      });
+    } catch (x) {}
+  }
   function setup() {
     var nav = document.getElementById('nav'), home = document.getElementById('view-home');
     if (!nav || !home || typeof window.show !== 'function') return setTimeout(setup, 400);
@@ -93,13 +123,15 @@ var MN = {"head":{"en":{"title":"RAS Mains 2026: New Syllabus Items","sub":"RPSC
               var ref = p.querySelector('.sh-item'); if (ref) p.insertBefore(it, ref); else p.appendChild(it);
             }
           } catch (x) {}
+          openAW();
           return r;
         };
         window.botSheet.__mn = 1;
       }
     } catch (x) {}
+    openAW(); setTimeout(openAW, 1500);
     render();
-    try { new MutationObserver(function () { setTimeout(render, 0); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); } catch (x) {}
+    try { new MutationObserver(function () { setTimeout(render, 0); setTimeout(openAW, 50); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); } catch (x) {}
     if (/^#?mainsnew$/.test(location.hash.replace('#', ''))) { window.show(V); render(); }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup); else setup();
