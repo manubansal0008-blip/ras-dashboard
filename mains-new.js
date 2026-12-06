@@ -130,6 +130,7 @@ var MN = {"head":{"en":{"title":"RAS Mains 2026: New Syllabus Items","sub":"RPSC
       }
     } catch (x) {}
     openAW(); setTimeout(openAW, 1500);
+    try { new MutationObserver(function () { clearTimeout(window.__mnAwT); window.__mnAwT = setTimeout(openAW, 120); }).observe(home, { childList: true, subtree: true }); } catch (x) {}
     render();
     try { new MutationObserver(function () { setTimeout(render, 0); setTimeout(openAW, 50); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); } catch (x) {}
     if (/^#?mainsnew$/.test(location.hash.replace('#', ''))) { window.show(V); render(); }
