@@ -691,3 +691,8 @@
   var tm = null;
   try { new MutationObserver(function () { if (tm) return; tm = setTimeout(function () { tm = null; try { addInfo(); } catch (x) {} }, 300); }).observe(document.body, { childList: true, subtree: true }); } catch (x) {}
 })();
+
+// RAS Mains 2026: new syllabus items tab (content and code in /mains-new.js)
+(function () {
+  try { var s = document.createElement('script'); s.src = '/mains-new.js?t=' + Math.floor(Date.now() / 600000); s.defer = true; document.head.appendChild(s); } catch (e) {}
+})();
