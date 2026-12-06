@@ -102,7 +102,7 @@
     var mv = document.getElementById('view-mainsnew');
     if (!mv || mv.querySelector('.pq-link')) return;
     var a = document.createElement('div'); a.className = 'card pq-link';
-    a.innerHTML = '<b>📝 ' + T('RAS Mains PYQ: Model Answers', 'RAS Mains PYQ: मॉडल उत्तर') + ' →</b><div class="small muted">' + T('2024 Papers I–IV, question-wise answers', '2024 के प्रश्नपत्र I–IV, प्रश्नवार उत्तर') + '</div>';
+    a.innerHTML = '<b>📝 ' + T('RAS Mains PYQ: Model Answers', 'RAS Mains PYQ: मॉडल उत्तर') + ' →</b><div class="small muted">' + T('2024 & 2023 papers, question-wise answers', '2024 व 2023 के प्रश्नपत्र, प्रश्नवार उत्तर') + '</div>';
     a.addEventListener('click', open);
     mv.insertBefore(a, mv.children[1] || null);
   }
