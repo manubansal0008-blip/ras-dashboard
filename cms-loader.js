@@ -370,31 +370,105 @@
 })();
 
 
-/* Flash banner: announces new content at the top of the homepage (edit FLASH below; it hides itself after "until") */
+/* Flash banner: exam-day notice (edit FLASH below; it hides itself after "until") */
 (function () {
   var FLASH = {
     until: '2026-12-06',
-    en: 'NEW: October 2026 Current Affairs Quiz. Attempt now →',
-    hi: 'नया: अक्टूबर 2026 करंट अफेयर्स क्विज़। अभी हल करें →',
-    view: 'caquiz', code: 'OCT'
+    en: 'Best wishes to all RAS Prelims 2026 candidates! Tap for exam-day Dos & Don\'ts →',
+    hi: 'RAS प्रारम्भिक परीक्षा 2026 के सभी अभ्यर्थियों को हार्दिक शुभकामनाएँ! परीक्षा दिवस के Dos & Don\'ts देखें →'
   };
+  var NOTE = {
+    en: {
+      title: 'All the best for RAS Prelims 2026!',
+      sub: 'Sunday, 6 December 2026 · 12:00 noon – 3:00 PM · Team RRRSHALA',
+      dos: 'Dos', donts: 'Don\'ts',
+      d: [
+        'Reach the centre early. The gate closes at 11:00 AM sharp; no entry after that.',
+        'Carry the printed admit card (with a recent, clear photo) and an original photo ID.',
+        'Use the blue ball-point pen as instructed on your admit card.',
+        'Fill exactly one bubble for every question. If you are not attempting a question, fill option E.',
+        'Use the extra 10 minutes at the end to check that no question is left without a bubble.',
+        'Fill roll number and booklet series on the OMR sheet carefully.',
+        'Read each question fully, especially "NOT / incorrect" and statement-based questions.',
+        'Attempt sure questions first; mark doubtful ones and come back to them.'
+      ],
+      n: [
+        'Do not carry a mobile phone, smartwatch, Bluetooth device, calculator or any electronic item.',
+        'Do not go with only the exam-city slip. It is not an admit card.',
+        'Do not leave questions without any bubble (A–E). Leaving more than 10% blank can lead to disqualification.',
+        'Do not guess blindly. One-third mark is deducted for every wrong answer.',
+        'Do not fold or damage the OMR sheet, use whitener, or overwrite a bubble.',
+        'Do not start new topics this morning; revise only what you know.',
+        'Do not panic on a tough question. Move on and return later.'
+      ],
+      tipT: 'Motivational tip',
+      tip: 'You have prepared for months; trust that preparation. One tough question does not decide your result, a calm mind does. Take a deep breath, read carefully and give your best. Your hard work will speak today!',
+      foot: 'Always follow the instructions printed on your admit card and given by the invigilator.'
+    },
+    hi: {
+      title: 'RAS प्रारम्भिक परीक्षा 2026 के लिए हार्दिक शुभकामनाएँ!',
+      sub: 'रविवार, 6 दिसंबर 2026 · दोपहर 12:00 – 3:00 बजे · टीम RRRSHALA',
+      dos: 'क्या करें', donts: 'क्या न करें',
+      d: [
+        'केन्द्र पर समय से पहले पहुँचें। गेट ठीक 11:00 बजे बंद होगा, उसके बाद प्रवेश नहीं मिलेगा।',
+        'प्रिंटेड प्रवेश-पत्र (हाल की साफ़ फ़ोटो सहित) और मूल फ़ोटो पहचान-पत्र साथ रखें।',
+        'प्रवेश-पत्र के निर्देशानुसार नीले बॉल-पॉइंट पेन का ही प्रयोग करें।',
+        'हर प्रश्न का कोई एक ही गोला भरें। जो प्रश्न हल नहीं कर रहे, उसमें विकल्प E भरें।',
+        'अंत में मिलने वाले अतिरिक्त 10 मिनट में जाँचें कि कोई प्रश्न बिना गोले के न रहे।',
+        'OMR शीट पर रोल नंबर और पुस्तिका सीरीज़ ध्यान से भरें।',
+        'हर प्रश्न पूरा पढ़ें, विशेषकर "असत्य / सही नहीं" और कथन-आधारित प्रश्न।',
+        'पहले पक्के प्रश्न हल करें; संदेह वाले प्रश्नों पर निशान लगाकर बाद में लौटें।'
+      ],
+      n: [
+        'मोबाइल, स्मार्टवॉच, ब्लूटूथ, कैलकुलेटर या कोई भी इलेक्ट्रॉनिक उपकरण साथ न ले जाएँ।',
+        'केवल परीक्षा-शहर की सूचना पर्ची लेकर न जाएँ। वह प्रवेश-पत्र नहीं है।',
+        'कोई प्रश्न बिना गोले (A–E) के न छोड़ें। 10% से अधिक प्रश्न खाली छोड़ने पर अयोग्य घोषित किया जा सकता है।',
+        'अंधाधुंध अनुमान न लगाएँ। हर गलत उत्तर पर एक-तिहाई अंक कटेगा।',
+        'OMR शीट को न मोड़ें, न फाड़ें, व्हाइटनर न लगाएँ और गोले पर ओवरराइटिंग न करें।',
+        'आज सुबह कोई नया टॉपिक शुरू न करें; जो पढ़ा है वही दोहराएँ।',
+        'कठिन प्रश्न पर घबराएँ नहीं। आगे बढ़ें, बाद में लौटें।'
+      ],
+      tipT: 'प्रेरक सुझाव',
+      tip: 'आपने महीनों मेहनत की है, उस तैयारी पर भरोसा रखें। एक कठिन प्रश्न परिणाम तय नहीं करता, शांत मन करता है। गहरी साँस लें, ध्यान से पढ़ें और अपना सर्वश्रेष्ठ दें। आज आपकी मेहनत बोलेगी!',
+      foot: 'प्रवेश-पत्र पर छपे और वीक्षक द्वारा दिए गए निर्देशों का ही पालन करें।'
+    }
+  };
+  function isHi() { return (typeof LANG !== 'undefined' && LANG === 'hi'); }
+  function showNote() {
+    var old = document.getElementById('rrrNote'); if (old) old.remove();
+    var t = NOTE[isHi() ? 'hi' : 'en'];
+    function list(a, c) { return '<ul style="margin:6px 0 14px;padding-left:20px">' + a.map(function (x) { return '<li style="margin:5px 0;color:' + c + '">' + x + '</li>'; }).join('') + '</ul>'; }
+    var ov = document.createElement('div');
+    ov.id = 'rrrNote';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:14px';
+    ov.innerHTML = '<div style="background:#fff;color:#23252e;max-width:640px;width:100%;max-height:88vh;overflow:auto;border-radius:14px;padding:20px 22px;font:15px/1.5 system-ui,sans-serif;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.3)">' +
+      '<button aria-label="Close" data-x="1" style="position:absolute;right:12px;top:8px;background:none;border:0;font:700 24px system-ui;color:#23252e;cursor:pointer">×</button>' +
+      '<div style="font:800 20px system-ui,sans-serif;color:#b3261e;margin-right:24px">🎯 ' + t.title + '</div>' +
+      '<div style="color:#555;font-size:13px;margin:4px 0 14px">' + t.sub + '</div>' +
+      '<div style="background:#fff7e0;border-left:4px solid #e8a020;border-radius:8px;padding:10px 12px;margin-bottom:14px"><div style="font-weight:800;color:#a86a00">💡 ' + t.tipT + '</div><div style="margin-top:4px">' + t.tip + '</div></div>' +
+      '<div style="font-weight:800;color:#1b7a3a">✅ ' + t.dos + '</div>' + list(t.d, '#23252e') +
+      '<div style="font-weight:800;color:#b3261e">❌ ' + t.donts + '</div>' + list(t.n, '#23252e') +
+      '<div style="font-size:12.5px;color:#666;border-top:1px solid #eee;padding-top:10px">' + t.foot + '</div></div>';
+    ov.onclick = function (e) { if (e.target === ov || e.target.getAttribute('data-x')) ov.remove(); };
+    document.body.appendChild(ov);
+  }
   function showFlash() {
     if (document.getElementById('rrrFlash')) return;
     if (new Date() > new Date(FLASH.until + 'T23:59:59+05:30')) return;
     try { if (localStorage.getItem('rrrFlashClosed') === FLASH.en) return; } catch (e) {}
-    var hi = (typeof LANG !== 'undefined' && LANG === 'hi');
+    var hi = isHi();
     var bar = document.createElement('div');
     bar.id = 'rrrFlash';
     bar.style.cssText = 'position:sticky;top:0;z-index:9998;display:flex;align-items:center;gap:10px;justify-content:center;' +
       'background:linear-gradient(90deg,#e8a020,#f7d977);color:#23252e;font:700 14px system-ui,sans-serif;padding:9px 40px 9px 14px;' +
       'text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.15)';
     bar.innerHTML = '<span style="background:#b3261e;color:#fff;border-radius:6px;padding:2px 7px;font-size:11px;animation:rrrBlink 1.2s infinite">' +
-      (hi ? 'नया' : 'NEW') + '</span><span>' + (hi ? FLASH.hi : FLASH.en) + '</span>' +
+      (hi ? 'आज' : 'TODAY') + '</span><span>' + (hi ? FLASH.hi : FLASH.en) + '</span>' +
       '<button aria-label="Close" style="position:absolute;right:10px;background:none;border:0;font:700 18px system-ui;color:#23252e;cursor:pointer">×</button>';
     var st = document.createElement('style'); st.textContent = '@keyframes rrrBlink{50%{opacity:.35}}'; document.head.appendChild(st);
     bar.onclick = function (e) {
       if (e.target.tagName === 'BUTTON') { bar.remove(); try { localStorage.setItem('rrrFlashClosed', FLASH.en); } catch (x) {} return; }
-      try { window.__sjm = FLASH.code; if (typeof window.show === 'function') window.show(FLASH.view); setTimeout(function () { window.__sjm = FLASH.code; if (typeof renderSujas === 'function' && (FLASH.view === 'sujas' || FLASH.view === 'caquiz')) renderSujas(); }, 300); window.scrollTo(0, 0); } catch (x) {}
+      showNote();
     };
     document.body.insertBefore(bar, document.body.firstChild);
   }
