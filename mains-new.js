@@ -51,6 +51,8 @@ var MN = {"head":{"en":{"title":"RAS Mains 2026: New Syllabus Items","sub":"RPSC
       '<div class="card mn-box"><h3>✂️ ' + esc(h.remT) + '</h3><ul>' + h.rem.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></div>' +
       '<div class="mn-chips">' + chips + '</div><p class="small muted" style="margin:0 0 10px">' + esc(h.tap) + '</p>' + items +
       '<p class="mn-foot">' + esc(h.foot) + '</p>';
+    var vt = document.getElementById('vtitle');
+    if (vt && !v.classList.contains('hidden')) vt.textContent = l === 'hi' ? 'RAS मुख्य परीक्षा: नया पाठ्यक्रम' : 'RAS Mains: New Syllabus';
     [].forEach.call(v.querySelectorAll('.mn-chip'), function (b) {
       b.onclick = function () { FILTER = b.getAttribute('data-f'); render(); };
     });
@@ -73,8 +75,31 @@ var MN = {"head":{"en":{"title":"RAS Mains 2026: New Syllabus Items","sub":"RPSC
         try { document.body.classList.remove('navopen', 'menu-open', 'sidebar-open'); } catch (x) {}
       });
     }
+    try {
+      var os = window.show;
+      if (!os.__mn) { window.show = function (x) { var r = os.apply(this, arguments); if (x === V) setTimeout(render, 0); return r; }; window.show.__mn = 1; }
+    } catch (x) {}
+    try {
+      var ob = window.botSheet;
+      if (typeof ob === 'function' && !ob.__mn) {
+        window.botSheet = function (k) {
+          var r = ob.apply(this, arguments);
+          try {
+            var p = document.getElementById('botsheet-panel');
+            if (k === 'more' && p && !p.querySelector('[data-mn]')) {
+              var it = document.createElement('div'); it.className = 'sh-item'; it.setAttribute('data-mn', '1');
+              it.innerHTML = '<span>🆕 ' + (L() === 'hi' ? 'RAS मुख्य परीक्षा: नया पाठ्यक्रम' : 'RAS Mains: New Syllabus') + '</span>';
+              it.onclick = function () { if (typeof window.botGo === 'function') window.botGo(V); else window.show(V); setTimeout(render, 0); window.scrollTo(0, 0); };
+              var ref = p.querySelector('.sh-item'); if (ref) p.insertBefore(it, ref); else p.appendChild(it);
+            }
+          } catch (x) {}
+          return r;
+        };
+        window.botSheet.__mn = 1;
+      }
+    } catch (x) {}
     render();
-    try { new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); } catch (x) {}
+    try { new MutationObserver(function () { setTimeout(render, 0); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); } catch (x) {}
     if (/^#?mainsnew$/.test(location.hash.replace('#', ''))) { window.show(V); render(); }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup); else setup();
