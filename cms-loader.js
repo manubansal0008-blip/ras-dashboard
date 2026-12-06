@@ -445,7 +445,7 @@
       '<button aria-label="Close" data-x="1" style="position:absolute;right:12px;top:8px;background:none;border:0;font:700 24px system-ui;color:#23252e;cursor:pointer">×</button>' +
       '<div style="font:800 20px system-ui,sans-serif;color:#b3261e;margin-right:24px">🎯 ' + t.title + '</div>' +
       '<div style="color:#555;font-size:13px;margin:4px 0 14px">' + t.sub + '</div>' +
-      '<div style="background:#fff7e0;border-left:4px solid #e8a020;border-radius:8px;padding:10px 12px;margin-bottom:14px"><div style="font-weight:800;color:#a86a00">💡 ' + t.tipT + '</div><div style="margin-top:4px">' + t.tip + '</div></div>' +
+      '<div style="background:#fff7e0;border-left:4px solid #e8a020;border-radius:8px;padding:10px 12px;margin-bottom:14px"><div style="font-weight:600">🌟 ' + NOTE.hi.tip + '</div></div>' +
       '<div style="font-weight:800;color:#1b7a3a">✅ ' + t.dos + '</div>' + list(t.d, '#23252e') +
       '<div style="font-weight:800;color:#b3261e">❌ ' + t.donts + '</div>' + list(t.n, '#23252e') +
       '<div style="font-size:12.5px;color:#666;border-top:1px solid #eee;padding-top:10px">' + t.foot + '</div></div>';
