@@ -25,6 +25,7 @@
     '#view-mainspyq{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}' +
     '#view-mainspyq input{-webkit-user-select:text;user-select:text}' +
     '@media print{#view-mainspyq{display:none!important}}' +
+    'body.pq-on .content>:not(#view-mainspyq){display:none!important}' +
 
     '#view-mainspyq .pq-chip{border:1px solid #d8d4c6;background:#fff;border-radius:20px;padding:6px 14px;cursor:pointer;color:#23252e;font:inherit}' +
     '#view-mainspyq .pq-chip.on{background:#e8a020;border-color:#e8a020}' +
@@ -119,6 +120,7 @@
     var el = document.getElementById('view-' + V); if (!el) return;
     document.querySelectorAll('.content > .view').forEach(function (v) { v.classList.add('hidden'); });
     el.classList.remove('hidden');
+    document.body.classList.add('pq-on');
     document.querySelectorAll('#nav [data-v]').forEach(function (b) { b.classList.remove('active'); });
     var nb = document.querySelector('#nav [data-v="' + V + '"]'); nb && nb.classList.add('active');
     try { document.body.classList.remove('navopen', 'menu-open', 'sidebar-open'); } catch (x) {}
@@ -137,6 +139,7 @@
   function setup() {
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     guard();
+    document.addEventListener('click', function (e) { var b = e.target && e.target.closest ? e.target.closest('[data-v],[data-mn],.botsheet-bg') : null; if (b && b.getAttribute('data-v') !== V) document.body.classList.remove('pq-on'); }, true);
     var content = document.querySelector('.content');
     if (content && !document.getElementById('view-' + V)) {
       var d = document.createElement('div'); d.id = 'view-' + V; d.className = 'view hidden'; content.appendChild(d);
@@ -153,6 +156,7 @@
     if (typeof os === 'function') {
       window.show = function (x) {
         if (x === V) { open(); return; }
+        document.body.classList.remove('pq-on');
         var r = os.apply(this, arguments);
         var el = document.getElementById('view-' + V); el && el.classList.add('hidden');
         var nb = document.querySelector('#nav [data-v="' + V + '"]'); nb && nb.classList.remove('active');
