@@ -63,7 +63,8 @@
           '<a href="' + p + '/ras/ras-syllabus-changes-2026/">' + (hi ? 'पाठ्यक्रम बदलाव 2026' : 'Syllabus Changes 2026') + '</a> · ' +
           '<a href="' + p + '/ras/ras-cut-off/">' + (hi ? 'कट ऑफ' : 'RAS Cut Off') + '</a> · ' +
           '<a href="' + p + '/ras/ras-previous-year-papers/">' + (hi ? 'पिछले प्रश्न-पत्र' : 'Previous Year Papers') + '</a> · ' +
-          '<a href="' + p + '/ras/">' + (hi ? 'RAS परीक्षा गाइड' : 'RAS Exam Guide') + '</a>';
+          '<a href="' + p + '/ras/">' + (hi ? 'RAS परीक्षा गाइड' : 'RAS Exam Guide') + '</a> · ' +
+          '<a href="/mains-pyq/">' + (hi ? 'मुख्य परीक्षा PYQ' : 'RAS Mains PYQ') + '</a>';
         foot.appendChild(s);
       }
       var nav = document.querySelector('nav.nav');
