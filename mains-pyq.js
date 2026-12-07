@@ -18,7 +18,14 @@
   }
 
   var css = '' +
-    '#view-mainspyq .pq-chips{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}' +
+    '#view-mainspyq .pq-years{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0 0;border-bottom:2px solid #e8a020}' +
+    '#view-mainspyq .pq-year{border:1px solid #d8d4c6;border-bottom:none;background:#faf6ec;border-radius:8px 8px 0 0;padding:8px 18px;cursor:pointer;color:#23252e;font:inherit;font-weight:700}' +
+    '#view-mainspyq .pq-year.on{background:#e8a020;border-color:#e8a020}' +
+    '#view-mainspyq .pq-chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 10px}' +
+    '#view-mainspyq{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}' +
+    '#view-mainspyq input{-webkit-user-select:text;user-select:text}' +
+    '@media print{#view-mainspyq{display:none!important}}' +
+
     '#view-mainspyq .pq-chip{border:1px solid #d8d4c6;background:#fff;border-radius:20px;padding:6px 14px;cursor:pointer;color:#23252e;font:inherit}' +
     '#view-mainspyq .pq-chip.on{background:#e8a020;border-color:#e8a020}' +
     '#view-mainspyq .pq-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}' +
@@ -47,11 +54,29 @@
     '#view-mainspyq .pq-fig{margin:12px 0;padding:8px;background:#fff;border:1px solid #eee;border-radius:8px;overflow-x:auto}' +
     '#view-mainspyq blockquote{margin:10px 0;padding:10px 14px;border-left:3px solid #e8a020;background:#fffaf0}' +
     '#view-mainsnew .pq-link{display:block;cursor:pointer;border:1px dashed #e8a020;background:#fffaf0}' +
+    'body.dark #view-mainspyq .pq-year{background:rgba(255,255,255,.06);color:inherit}' +
     'body.dark #view-mainspyq .pq-chip,body.dark #view-mainspyq .pq-tools input,body.dark #view-mainspyq .pq-tools button{background:transparent;color:inherit}' +
     'body.dark #view-mainspyq th{background:rgba(255,255,255,.06)}';
 
+  var ROMAN = ['', 'I', 'II', 'III', 'IV'];
+  function yr(k) { return String(k).split('-')[0]; }
+  function pn(k) { return String(k).split('-')[1]; }
+  function years() { var a = []; PQ.forEach(function (x) { var y = yr(x.key); if (a.indexOf(y) < 0) a.push(y); }); return a; }
   function paper() { for (var i = 0; i < PQ.length; i++) if (PQ[i].key === cur) return PQ[i]; return PQ[0]; }
 
+  function setHash() { try { history.replaceState(null, '', '#' + V + '-' + cur); } catch (e) {} }
+  function inView(t) { var el = document.getElementById('view-' + V); return el && !el.classList.contains('hidden') && t && el.contains(t); }
+  function guard() {
+    ['copy', 'cut', 'contextmenu', 'selectstart', 'dragstart'].forEach(function (ev) {
+      document.addEventListener(ev, function (e) { if (inView(e.target) && !(e.target.tagName === 'INPUT')) { e.preventDefault(); } }, true);
+    });
+    document.addEventListener('keydown', function (e) {
+      var el = document.getElementById('view-' + V); if (!el || el.classList.contains('hidden')) return;
+      if (e.target && e.target.tagName === 'INPUT') return;
+      var k = (e.key || '').toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && (k === 'c' || k === 'a' || k === 'x' || k === 'p' || k === 's')) { e.preventDefault(); }
+    }, true);
+  }
   function render() {
     var el = document.getElementById('view-' + V); if (!el) return;
     if (!PQ) { el.innerHTML = '<div class="card pq-empty">' + T('Loading model answers…', 'मॉडल उत्तर लोड हो रहे हैं…') + '</div>'; load(render); return; }
@@ -59,7 +84,8 @@
     var html = '<div class="card"><h2 class="h-sec">' + T('RAS Mains PYQ: Model Answers', 'RAS Mains PYQ: मॉडल उत्तर') + '</h2>' +
       '<p class="small muted">' + T('Previous-year RAS Mains questions with model answers in Hindi, written for the new syllabus (9 January 2026). Tap a question to open its answer.',
         'पिछले वर्षों के RAS Mains प्रश्न और उनके मॉडल उत्तर (हिन्दी), नए पाठ्यक्रम (09-01-2026) के अनुसार। उत्तर देखने के लिए प्रश्न पर क्लिक करें।') + '</p>' +
-      '<div class="pq-chips">' + PQ.map(function (x) { return '<button class="pq-chip' + (x.key === cur ? ' on' : '') + '" data-k="' + x.key + '">' + esc(x.label) + '</button>'; }).join('') + '</div>' +
+      '<div class="pq-years">' + years().map(function (y) { return '<button class="pq-year' + (y === yr(cur) ? ' on' : '') + '" data-y="' + y + '">' + y + '</button>'; }).join('') + '</div>' +
+      '<div class="pq-chips">' + PQ.filter(function (x) { return yr(x.key) === yr(cur); }).map(function (x) { return '<button class="pq-chip' + (x.key === cur ? ' on' : '') + '" data-k="' + x.key + '">' + T('Paper ', 'प्रश्नपत्र ') + (ROMAN[+pn(x.key)] || pn(x.key)) + '</button>'; }).join('') + '</div>' +
       '<div class="pq-tools"><input type="search" id="pq-s" placeholder="' + T('Search in this paper…', 'इस प्रश्नपत्र में खोजें…') + '" value="' + esc(q) + '">' +
       '<button id="pq-open">' + T('Open all', 'सभी खोलें') + '</button><button id="pq-close">' + T('Close all', 'सभी बंद करें') + '</button></div></div>';
     if (p.intro && !ql) html += '<details class="card pq-it"><summary><span class="pq-q">' + T('About these answers', 'उत्तरों के बारे में') + '</span><span class="pq-ar">▸</span></summary><div class="pq-a pq-intro">' + p.intro + '</div></details>';
@@ -81,7 +107,8 @@
     if (s) {
       s.addEventListener('input', function () { q = s.value; var pos = s.selectionStart; render(); var n = document.getElementById('pq-s'); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} });
     }
-    el.querySelectorAll('.pq-chip').forEach(function (b) { b.addEventListener('click', function () { cur = b.getAttribute('data-k'); q = ''; render(); window.scrollTo(0, 0); }); });
+    el.querySelectorAll('.pq-year').forEach(function (b) { b.addEventListener('click', function () { var y = b.getAttribute('data-y'), n = pn(cur), k = y + '-' + n; if (!PQ.some(function (x) { return x.key === k; })) { var f = PQ.filter(function (x) { return yr(x.key) === y; })[0]; k = f ? f.key : cur; } cur = k; q = ''; setHash(); render(); window.scrollTo(0, 0); }); });
+    el.querySelectorAll('.pq-chip').forEach(function (b) { b.addEventListener('click', function () { cur = b.getAttribute('data-k'); q = ''; setHash(); render(); window.scrollTo(0, 0); }); });
     var o = document.getElementById('pq-open'), c = document.getElementById('pq-close');
     o && o.addEventListener('click', function () { el.querySelectorAll('details.pq-it').forEach(function (d) { d.open = true; }); });
     c && c.addEventListener('click', function () { el.querySelectorAll('details.pq-it').forEach(function (d) { d.open = false; }); });
@@ -102,13 +129,14 @@
     var mv = document.getElementById('view-mainsnew');
     if (!mv || mv.querySelector('.pq-link')) return;
     var a = document.createElement('div'); a.className = 'card pq-link';
-    a.innerHTML = '<b>📝 ' + T('RAS Mains PYQ: Model Answers', 'RAS Mains PYQ: मॉडल उत्तर') + ' →</b><div class="small muted">' + T('2024 & 2023 papers, question-wise answers', '2024 व 2023 के प्रश्नपत्र, प्रश्नवार उत्तर') + '</div>';
+    a.innerHTML = '<b>📝 ' + T('RAS Mains PYQ: Model Answers', 'RAS Mains PYQ: मॉडल उत्तर') + ' →</b><div class="small muted">' + T('2024, 2023 & 2021 papers, question-wise answers', '2024, 2023 व 2021 के प्रश्नपत्र, प्रश्नवार उत्तर') + '</div>';
     a.addEventListener('click', open);
     mv.insertBefore(a, mv.children[1] || null);
   }
 
   function setup() {
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    guard();
     var content = document.querySelector('.content');
     if (content && !document.getElementById('view-' + V)) {
       var d = document.createElement('div'); d.id = 'view-' + V; d.className = 'view hidden'; content.appendChild(d);
