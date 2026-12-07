@@ -214,7 +214,39 @@ sm = re.sub(r'(<loc>https://www.rrrshala.com/</loc>\s*<lastmod>)[^<]+', r"\g<1>"
 sm = sm.replace('</urlset>', add + '</urlset>')
 put('sitemap.xml', sm)
 
-# homepage: the live '#latest' block is refreshed in the browser by cms-loader.js, so index.html is not touched here.
+# homepage: cms-loader.js still refreshes '#latest' in the browser, but the static HTML is also rebuilt here
+# so search engines, link previews and no-JS visitors see today's edition (not a weeks-old one) and a true update stamp.
+def home_latest(d, hi):
+    k = '_hi' if hi else '_en'; z = NEWS[d]
+    cards = '\n'.join(
+        f'<article class="card"><h3>{E(it.get("head" + k) or it.get("head_en"))}</h3><ul>'
+        + ''.join(f'<li>{E(p)}</li>' for p in (it.get("points" + k) or it.get("points_en") or [])) + '</ul></article>'
+        for it in z['digest'])
+    chip = 'background:#eef1f7;color:#26314f;text-decoration:none;font-weight:600;font-size:13px;border-radius:8px;padding:6px 11px'
+    pre = '/hi' if hi else ''
+    days = [x for x in sorted(set(all_q) | set(all_news), reverse=True) if x <= d][:7]
+    chips = ''.join(f'<a href="{pre}/{"current-affairs" if x in all_q else "news"}/{x}/" style="{chip}">{lab(x, hi)}</a>' for x in days)
+    ls = 'color:#1f4fd8;text-decoration:none;font-weight:600'
+    links = [('/current-affairs/', 'All Current Affairs', 'सभी समसामयिकी'), ('/news/', 'Daily News', 'दैनिक समाचार'),
+             ('/editorials/', 'Editorials', 'संपादकीय'), ('/mains-answers/', 'Mains Answers', 'मुख्य परीक्षा उत्तर'), ('/ras/', 'RAS Exam Guide', 'RAS परीक्षा गाइड')]
+    lk = ' &middot; '.join(f'<a href="{pre + h}" style="{ls}">{hn if hi else en}</a>' for h, en, hn in links)
+    navl = 'हाल की दैनिक प्रस्तुतियाँ' if hi else 'Recent daily editions'
+    h2 = f'आज की ख़बरें · {lab(d, True)}' if hi else f'Today’s News · {lab(d)}'
+    return (f'<h2>{h2}</h2>\n{cards}<nav aria-label="{navl}" style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px">'
+            f'<h2 style="font-size:15px;margin:0 0 8px">{navl}</h2><div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">{chips}</div>'
+            f'<div style="font-size:13px;color:#555">{lk}</div></nav>')
+
+home = open(f'{REPO}/index.html', encoding='utf-8').read()
+new_home = re.sub(r'(<div id="latest-en">).*?(</div><div id="latest-hi" style="display:none">)',
+                  lambda m: m.group(1) + home_latest(latest, False) + m.group(2), home, count=1, flags=re.S)
+new_home = re.sub(r'(<div id="latest-hi" style="display:none">).*?(</div></section>)',
+                  lambda m: m.group(1) + home_latest(latest, True) + m.group(2), new_home, count=1, flags=re.S)
+new_home = re.sub(r'<span style="opacity:\.65">(?:build|updated) [^<]*</span>',
+                  f'<span style="opacity:.65">updated {int(latest[8:])} {MEN[int(latest[5:7])][:3]} {latest[:4]}</span>', new_home, count=1)
+if new_home.count('<article class="card">') >= len(NEWS[latest]['digest']) * 2:   # sanity check before touching the homepage
+    put('index.html', new_home)
+else:
+    print('homepage refresh skipped: #latest block not found as expected')
 
 for pth, c in files.items():
     fp = f'{REPO}/{pth}'; os.makedirs(os.path.dirname(fp), exist_ok=True); open(fp, 'w', encoding='utf-8').write(c)
