@@ -66,6 +66,10 @@ var MN = {"head":{"en":{"title":"RAS Mains 2026: New Syllabus Items","sub":"RPSC
   }
   function openAW() {
     try {
+      // Prelims 2026 is over (6 Dec): hide its countdown pill, keep the Mains one
+      [].forEach.call(document.querySelectorAll('#view-home .cd-pill'), function (p) {
+        if (/RAS Prelims|प्रारंभिक/.test(p.textContent) && p.style.display !== 'none') { p.style.display = 'none'; if (p.parentElement) p.parentElement.style.gridTemplateColumns = '1fr'; }
+      });
       var a = document.querySelector('#nav [data-v="mains"]');
       if (a && !a.__mnOpen) {
         var c = document.createElement('button'); c.type = 'button'; c.__mnOpen = 1; c.setAttribute('data-aw', '1');
