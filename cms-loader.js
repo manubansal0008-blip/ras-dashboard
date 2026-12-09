@@ -702,3 +702,27 @@
 (function () {
   try { var s = document.createElement('script'); s.src = '/mains-pyq.js?t=' + Math.floor(Date.now() / 600000); s.defer = true; document.head.appendChild(s); } catch (e) {}
 })();
+
+// Home flash notice: Sociology Daily module (from Monday 14 Dec 2026)
+(function () {
+  function hi() { return (document.documentElement.lang || '').indexOf('hi') === 0; }
+  function add() {
+    var home = document.getElementById('view-home'); if (!home || home.querySelector('.soc-flash')) return;
+    var hero = home.querySelector('.hero'); if (!hero) return;
+    var h = hi(), d = document.createElement('div');
+    d.className = 'ak-flash soc-flash';
+    d.style.cssText = 'margin:14px 0;padding:14px 16px;border-radius:12px;background:#e8f4ee;border:1px solid #b9dcc8;border-left:5px solid #2e9e5b';
+    d.innerHTML = '<div style="font-weight:700;font-size:16px;margin-bottom:4px">&#128227; ' +
+      (h ? 'नया मॉड्यूल सोमवार (14 दिसंबर) से — समाजशास्त्र दैनिक' : 'New module from Monday (14 Dec) — Sociology Daily') +
+      ' <span class="ak-new">' + (h ? 'जल्द' : 'COMING') + '</span></div><div style="font-size:14px">' +
+      (h ? 'नए पाठ्यक्रम के अनुसार प्रतिदिन: पाठ्यक्रम के टॉपिक, नोट्स और 5 अंक वाले प्रश्नों के मॉडल उत्तर।'
+         : 'Every day, as per the new syllabus: syllabus topics, notes and model answers to 5-mark questions.') + '</div>';
+    hero.parentNode.insertBefore(d, hero.nextSibling);
+  }
+  function start() {
+    add();
+    var home = document.getElementById('view-home');
+    try { if (home) new MutationObserver(function () { add(); }).observe(home, { childList: true }); } catch (x) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else setTimeout(start, 0);
+})();
