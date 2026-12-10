@@ -715,8 +715,11 @@
     d.innerHTML = '<div style="font-weight:700;font-size:16px;margin-bottom:4px">&#128227; ' +
       (h ? 'नया मॉड्यूल सोमवार (14 दिसंबर) से — समाजशास्त्र दैनिक' : 'New module from Monday (14 Dec) — Sociology Daily') +
       ' <span class="ak-new">' + (h ? 'जल्द' : 'COMING') + '</span></div><div style="font-size:14px">' +
-      (h ? 'नए पाठ्यक्रम के अनुसार प्रतिदिन: पाठ्यक्रम के टॉपिक, नोट्स और 5 अंक वाले प्रश्नों के मॉडल उत्तर।'
-         : 'Every day, as per the new syllabus: syllabus topics, notes and model answers to 5-mark questions.') + '</div>';
+      (h ? 'हर टॉपिक पर सुबह 11 बजे अभ्यास प्रश्न और रात 9 बजे आदर्श उत्तर / बुलेट पॉइंट। '
+         : 'Practice questions on each topic at 11 AM; model answers / bullet points at 9 PM. ') +
+      '<a href="/' + (h ? 'RAS_Mains_2026_Sociology_Daily_Schedule_Hindi_RRRShala.pdf' : 'RAS_Mains_2026_Sociology_Daily_Schedule_English_RRRShala.pdf') +
+      '" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;padding:5px 12px;border-radius:8px;background:#1d6b45;color:#fff;font-weight:700;text-decoration:none">&#128196; ' +
+      (h ? 'समय सारणी (PDF)' : 'Time schedule (PDF)') + '</a></div>';
     hero.parentNode.insertBefore(d, hero.nextSibling);
   }
   function start() {
