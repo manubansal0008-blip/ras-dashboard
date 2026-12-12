@@ -7,7 +7,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var db = function () { return firebase.firestore(); };
   var TS = function (d) { return firebase.firestore.Timestamp.fromDate(d); };
-  var SUBJ = { 'Sociology': 'soc', 'Accounting_Auditing': 'acc' };
+  var SUBJ = { 'Sociology': 'soc', 'Management': 'mgt', 'Accounting_Auditing': 'acc' };
   var MON = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
   var MAXB64 = 1000000; // Firestore document limit is 1 MiB
   var pending = [];
@@ -29,7 +29,7 @@
   function show() {
     box.innerHTML =
       '<h3 style="margin-top:0">1. Week setup (topics shown on the page)</h3>' +
-      '<div class="row"><div><label>Subject key</label><select id="dwSubj"><option value="soc">soc — Sociology Daily</option><option value="acc">acc — Accounting &amp; Auditing Daily</option></select></div>' +
+      '<div class="row"><div><label>Subject key</label><select id="dwSubj"><option value="soc">soc — Sociology Daily</option><option value="mgt">mgt — Management Daily</option><option value="acc">acc — Accounting &amp; Auditing Daily</option></select></div>' +
       '<div style="align-self:end"><button class="btn alt" onclick="dwLoad()">Load</button></div></div>' +
       '<label>Week JSON <span class="muted">— Claude prepares this</span></label><textarea id="dwJson" class="json" spellcheck="false" style="min-height:140px"></textarea>' +
       '<div style="margin-top:8px"><button class="btn acc" onclick="dwSave()">Save week setup</button> <span id="dwMsg" class="msg"></span></div>' +
@@ -48,7 +48,8 @@
     if (!m || !MON[m[4]]) return null;
     var subj = SUBJ[m[1]] || m[1].toLowerCase(), day = +m[2], slot = m[5] === 'Notes_Questions' ? 'am' : 'pm', lang = m[6] === 'Hindi' ? 'hi' : 'en';
     var p2 = function (n) { return (n < 10 ? '0' : '') + n; };
-    var local = year + '-' + p2(MON[m[4]]) + '-' + p2(+m[3]) + 'T' + (slot === 'am' ? '11:00' : '21:00');
+    var yr = (MON[m[4]] < 7 && new Date().getMonth() >= 9) ? year + 1 : year;
+    var local = yr + '-' + p2(MON[m[4]]) + '-' + p2(+m[3]) + 'T' + (slot === 'am' ? '11:00' : '21:00');
     return { subj: subj, day: day, slot: slot, lang: lang, local: local, id: subj + '_d' + day + '_' + slot + '_' + lang };
   }
   function istDate(local) { return new Date(local + ':00+05:30'); }
