@@ -7,7 +7,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var db = function () { return firebase.firestore(); };
   var TS = function (d) { return firebase.firestore.Timestamp.fromDate(d); };
-  var SUBJ = { 'Sociology': 'soc', 'Management': 'mgt', 'Accounting_Auditing': 'acc' };
+  var SUBJ = { 'Sociology': 'soc', 'Management': 'mgt', 'Accounting_Auditing': 'acc', 'Behaviour': 'beh' };
   var MON = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
   var MAXB64 = 1000000; // Firestore document limit is 1 MiB
   var pending = [];
@@ -29,7 +29,7 @@
   function show() {
     box.innerHTML =
       '<h3 style="margin-top:0">1. Week setup (topics shown on the page)</h3>' +
-      '<div class="row"><div><label>Subject key</label><select id="dwSubj"><option value="soc">soc — Sociology Daily</option><option value="mgt">mgt — Management Daily</option><option value="acc">acc — Accounting &amp; Auditing Daily</option></select></div>' +
+      '<div class="row"><div><label>Subject key</label><select id="dwSubj"><option value="soc">soc — Sociology Daily</option><option value="mgt">mgt — Management Daily</option><option value="acc">acc — Accounting &amp; Auditing Daily</option><option value="beh">beh — Behaviour Daily</option></select></div>' +
       '<div style="align-self:end"><button class="btn alt" onclick="dwLoad()">Load</button></div></div>' +
       '<label>Week JSON <span class="muted">— Claude prepares this</span></label><textarea id="dwJson" class="json" spellcheck="false" style="min-height:140px"></textarea>' +
       '<div style="margin-top:8px"><button class="btn acc" onclick="dwSave()">Save week setup</button> <span id="dwMsg" class="msg"></span></div>' +
