@@ -34,7 +34,7 @@
       '<label>Week JSON <span class="muted">— Claude prepares this</span></label><textarea id="dwJson" class="json" spellcheck="false" style="min-height:140px"></textarea>' +
       '<div style="margin-top:8px"><button class="btn acc" onclick="dwSave()">Save week setup</button> <span id="dwMsg" class="msg"></span></div>' +
       '<h3>2. Upload PDFs</h3>' +
-      '<p class="muted">Pick the PDFs. Release time is read from the file name (…_Day1_21Dec_Notes_Questions_… → 11:00 AM, …_Model_Answers_… → 9:00 PM, IST). Change any time before uploading.</p>' +
+      '<p class="muted">Pick the PDFs. Release time is read from the file name (…_Day1_21Dec_Notes_Questions_… → 9:00 AM, …_Model_Answers_… → 9:00 PM, IST). Change any time before uploading.</p>' +
       '<div class="row"><div><label>Year</label><input id="dfYear" type="number" value="' + new Date().getFullYear() + '"></div>' +
       '<div><label>PDF files</label><input id="dfFiles" type="file" accept="application/pdf" multiple></div></div>' +
       '<div id="dfPrev"></div>' +
@@ -49,7 +49,7 @@
     var subj = SUBJ[m[1]] || m[1].toLowerCase(), day = +m[2], slot = m[5] === 'Notes_Questions' ? 'am' : 'pm', lang = m[6] === 'Hindi' ? 'hi' : 'en';
     var p2 = function (n) { return (n < 10 ? '0' : '') + n; };
     var yr = (MON[m[4]] < 7 && new Date().getMonth() >= 9) ? year + 1 : year;
-    var local = yr + '-' + p2(MON[m[4]]) + '-' + p2(+m[3]) + 'T' + (slot === 'am' ? '11:00' : '21:00');
+    var local = yr + '-' + p2(MON[m[4]]) + '-' + p2(+m[3]) + 'T' + (slot === 'am' ? '09:00' : '21:00');
     return { subj: subj, day: day, slot: slot, lang: lang, local: local, id: subj + '_d' + day + '_' + slot + '_' + lang };
   }
   function istDate(local) { return new Date(local + ':00+05:30'); }
@@ -60,7 +60,7 @@
     if (!pending.length) { $('dfPrev').innerHTML = ''; return; }
     var rows = pending.map(function (x, i) {
       var p = x.p;
-      return '<tr><td>' + esc(x.f.name) + '</td>' + (p ? '<td>' + p.subj + ' · Day ' + p.day + ' · ' + (p.slot === 'am' ? '11 AM' : '9 PM') + ' · ' + p.lang + '</td>' +
+      return '<tr><td>' + esc(x.f.name) + '</td>' + (p ? '<td>' + p.subj + ' · Day ' + p.day + ' · ' + (p.slot === 'am' ? '9 AM' : '9 PM') + ' · ' + p.lang + '</td>' +
         '<td><input type="datetime-local" id="dfT' + i + '" value="' + p.local + '"> IST</td>' : '<td colspan="2" class="bad">Name not recognised — skipped</td>') +
         '<td>' + Math.round(x.f.size / 1024) + ' KB</td><td id="dfS' + i + '"></td></tr>';
     }).join('');

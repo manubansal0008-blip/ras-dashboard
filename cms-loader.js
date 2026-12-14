@@ -715,8 +715,8 @@
     d.innerHTML = '<div style="font-weight:700;font-size:16px;margin-bottom:4px">&#128227; ' +
       (h ? 'नया मॉड्यूल — समाजशास्त्र दैनिक (14–20 दिसंबर)' : 'New module — Sociology Daily (14–20 Dec)') +
       ' <span class="ak-new">' + (h ? 'अब उपलब्ध' : 'LIVE') + '</span></div><div style="font-size:14px">' +
-      (h ? 'हर टॉपिक पर सुबह 11 बजे अभ्यास प्रश्न और रात 9 बजे आदर्श उत्तर / बुलेट पॉइंट। '
-         : 'Practice questions on each topic at 11 AM; model answers / bullet points at 9 PM. ') +
+      (h ? 'हर टॉपिक पर सुबह 9 बजे अभ्यास प्रश्न और रात 9 बजे आदर्श उत्तर / बुलेट पॉइंट। '
+         : 'Practice questions on each topic at 9 AM; model answers / bullet points at 9 PM. ') +
       '<a href="/sociology-daily/" style="display:inline-block;margin-top:6px;margin-right:8px;padding:5px 12px;border-radius:8px;background:#2e9e5b;color:#fff;font-weight:700;text-decoration:none">' + (h ? 'आज का मॉड्यूल खोलें →' : 'Open today\'s module →') + '</a>' +
       '<a href="/' + (h ? 'RAS_Mains_2026_Sociology_Daily_Schedule_Hindi_RRRShala.pdf' : 'RAS_Mains_2026_Sociology_Daily_Schedule_English_RRRShala.pdf') +
       '" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;padding:5px 12px;border-radius:8px;background:#1d6b45;color:#fff;font-weight:700;text-decoration:none">&#128196; ' +
