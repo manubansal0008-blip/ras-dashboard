@@ -50,7 +50,7 @@
         '<div class="row"><span class="lg">हिंदी</span>' + btn(d.d, 'am', 'hi') + btn(d.d, 'pm', 'hi') + '</div>' +
         '<div class="row"><span class="lg">English</span>' + btn(d.d, 'am', 'en') + btn(d.d, 'pm', 'en') + '</div></div>';
     });
-    h += '<p class="note">हर PDF अपने तय समय पर अपने-आप खुल जाएगी — पेज दोबारा खोलने की ज़रूरत नहीं। · Each PDF opens automatically at its time.</p><footer>RRRSHALA · rrrshala.com</footer></div>';
+    h += '<footer>RRRSHALA · rrrshala.com</footer></div>';
     root.innerHTML = h;
   }
 
