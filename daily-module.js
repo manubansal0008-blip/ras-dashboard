@@ -41,7 +41,7 @@
   function render() {
     var w = week, h = '<div class="wrap"><header><a href="/">RRRSHALA</a><span style="color:#555;font-size:13px">rrrshala.com</span></header>' +
       '<h1>' + esc(w.title_hi) + '</h1><div class="sub">' + esc(w.sub_hi || '') + '</div>' +
-      '<div class="chips"><span class="chip">सुबह 9 बजे : नोट्स व अभ्यास प्रश्न</span><span class="chip">रात 9 बजे : आदर्श उत्तर / बुलेट पॉइंट</span>' +
+      '<div class="chips"><span class="chip">सुबह 9 बजे : नोट्स व अभ्यास प्रश्न</span><span class="chip">रात 9 बजे : आदर्श उत्तर</span>' +
       (w.schedule_hi ? '<span class="chip l"><a href="' + esc(w.schedule_hi) + '" target="_blank" rel="noopener">समय सारणी (PDF)</a></span>' : '') +
       (w.schedule_en ? '<span class="chip l"><a href="' + esc(w.schedule_en) + '" target="_blank" rel="noopener">Schedule (PDF)</a></span>' : '') + '</div>';
     (w.days || []).forEach(function (d) {
