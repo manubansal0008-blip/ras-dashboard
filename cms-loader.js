@@ -703,24 +703,49 @@
   try { var s = document.createElement('script'); s.src = '/mains-pyq.js?t=' + Math.floor(Date.now() / 600000); s.defer = true; document.head.appendChild(s); } catch (e) {}
 })();
 
-// Home flash notice: Sociology Daily module (from Monday 14 Dec 2026)
+// Home flash notice: Daily Mains module — picks the current module by IST date (no edit needed when a module ends)
 (function () {
+  var MODS = [
+    { p: '/sociology-daily/', s: '2026-12-14', e: '2026-12-20', en: 'Sociology Daily', hi: 'समाजशास्त्र दैनिक', sc: 'Sociology', de: '14–20 Dec', dh: '14–20 दिसंबर' },
+    { p: '/management-daily/', s: '2026-12-21', e: '2026-12-27', en: 'Management Daily', hi: 'प्रबंधन दैनिक', sc: 'Management', de: '21–27 Dec', dh: '21–27 दिसंबर' },
+    { p: '/accounting-auditing-daily/', s: '2026-12-28', e: '2027-01-03', en: 'Accounting & Auditing Daily', hi: 'लेखांकन एवं अंकेक्षण दैनिक', sc: 'Accounting_Auditing', de: '28 Dec – 3 Jan', dh: '28 दिसंबर – 3 जनवरी' },
+    { p: '/behaviour-daily/', s: '2027-01-04', e: '2027-01-10', en: 'Behaviour Daily', hi: 'व्यवहार दैनिक', sc: 'Behaviour', de: '4–10 Jan', dh: '4–10 जनवरी' },
+    { p: '/ethics-daily/', s: '2027-01-18', e: '2027-01-24', en: 'Ethics Daily', hi: 'नीतिशास्त्र दैनिक', sc: 'Ethics', de: '18–24 Jan', dh: '18–24 जनवरी' }
+  ];
   function hi() { return (document.documentElement.lang || '').indexOf('hi') === 0; }
+  function istToday() { var d = new Date(Date.now() + 5.5 * 3600000); return d.toISOString().slice(0, 10); }
+  function pick() {
+    var t = istToday(), cur = null, next = null;
+    for (var i = 0; i < MODS.length; i++) {
+      if (t >= MODS[i].s && t <= MODS[i].e) cur = MODS[i];
+      else if (t < MODS[i].s && !next) next = MODS[i];
+    }
+    return { cur: cur, next: next };
+  }
+  function btn(href, txt, bg, blank) {
+    return '<a href="' + href + '"' + (blank ? ' target="_blank" rel="noopener"' : '') + ' style="display:inline-block;margin-top:6px;margin-right:8px;padding:5px 12px;border-radius:8px;background:' + bg + ';color:#fff;font-weight:700;text-decoration:none">' + txt + '</a>';
+  }
+  function sched(m, h) { return '/RAS_Mains_2026_' + m.sc + '_Daily_Schedule_' + (h ? 'Hindi' : 'English') + '_RRRShala.pdf'; }
   function add() {
     var home = document.getElementById('view-home'); if (!home || home.querySelector('.soc-flash')) return;
     var hero = home.querySelector('.hero'); if (!hero) return;
-    var h = hi(), d = document.createElement('div');
+    var r = pick(); if (!r.cur && !r.next) return;
+    var h = hi(), d = document.createElement('div'), m = r.cur || r.next, live = !!r.cur;
     d.className = 'ak-flash soc-flash';
     d.style.cssText = 'margin:14px 0;padding:14px 16px;border-radius:12px;background:#e8f4ee;border:1px solid #b9dcc8;border-left:5px solid #2e9e5b';
-    d.innerHTML = '<div style="font-weight:700;font-size:16px;margin-bottom:4px">&#128227; ' +
-      (h ? 'नया मॉड्यूल — समाजशास्त्र दैनिक (14–20 दिसंबर)' : 'New module — Sociology Daily (14–20 Dec)') +
-      ' <span class="ak-new">' + (h ? 'अब उपलब्ध' : 'LIVE') + '</span></div><div style="font-size:14px">' +
-      (h ? 'हर टॉपिक पर सुबह 9 बजे अभ्यास प्रश्न और रात 9 बजे आदर्श उत्तर। '
-         : 'Practice questions on each topic at 9 AM; model answers at 9 PM. ') +
-      '<a href="/sociology-daily/" style="display:inline-block;margin-top:6px;margin-right:8px;padding:5px 12px;border-radius:8px;background:#2e9e5b;color:#fff;font-weight:700;text-decoration:none">' + (h ? 'आज का मॉड्यूल खोलें →' : 'Open today\'s module →') + '</a>' +
-      '<a href="/' + (h ? 'RAS_Mains_2026_Sociology_Daily_Schedule_Hindi_RRRShala.pdf' : 'RAS_Mains_2026_Sociology_Daily_Schedule_English_RRRShala.pdf') +
-      '" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;padding:5px 12px;border-radius:8px;background:#1d6b45;color:#fff;font-weight:700;text-decoration:none">&#128196; ' +
-      (h ? 'समय सारणी (PDF)' : 'Time schedule (PDF)') + '</a></div>';
+    var html = '<div style="font-weight:700;font-size:16px;margin-bottom:4px">&#128227; ' +
+      (live ? (h ? 'नया मॉड्यूल — ' + m.hi + ' (' + m.dh + ')' : 'New module — ' + m.en + ' (' + m.de + ')')
+            : (h ? 'अगला मॉड्यूल — ' + m.hi + ' (' + m.dh + ')' : 'Next module — ' + m.en + ' (' + m.de + ')')) +
+      ' <span class="ak-new">' + (live ? (h ? 'अब उपलब्ध' : 'LIVE') : (h ? 'जल्द' : 'SOON')) + '</span></div><div style="font-size:14px">' +
+      (h ? 'हर टॉपिक पर सुबह 9 बजे नोट्स व अभ्यास प्रश्न और रात 9 बजे आदर्श उत्तर। '
+         : 'Notes and practice questions on each topic at 9 AM; model answers at 9 PM. ') +
+      (live ? btn(m.p, h ? 'आज का मॉड्यूल खोलें →' : 'Open today\'s module →', '#2e9e5b') : '') +
+      btn(sched(m, h), '&#128196; ' + (h ? 'समय सारणी (PDF)' : 'Time schedule (PDF)'), '#1d6b45', true);
+    if (live && r.next) {
+      html += '<div style="font-size:13px;margin-top:8px;color:#2b4a3a">' + (h ? 'अगला मॉड्यूल: ' + r.next.hi + ' (' + r.next.dh + ') — ' : 'Next: ' + r.next.en + ' (' + r.next.de + ') — ') +
+        '<a href="' + sched(r.next, h) + '" target="_blank" rel="noopener" style="color:#1d6b45;font-weight:700">' + (h ? 'समय सारणी' : 'schedule') + '</a></div>';
+    }
+    d.innerHTML = html + '</div>';
     hero.parentNode.insertBefore(d, hero.nextSibling);
   }
   function start() {
