@@ -844,3 +844,8 @@
   function start() { add(); try { new MutationObserver(later).observe(document.body, { childList: true, subtree: true }); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+// Handwritten answer upload (photo) with queued evaluation (/answer-upload.js)
+(function () {
+  try { var s = document.createElement('script'); s.src = '/answer-upload.js?t=' + Math.floor(Date.now() / 600000); s.defer = true; document.head.appendChild(s); } catch (e) {}
+})();
