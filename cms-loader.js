@@ -771,7 +771,7 @@
       var nav = document.getElementById('nav'), b = document.getElementById('mpqNav');
       if (nav && !b) {
         b = document.createElement('button'); b.id = 'mpqNav'; b.type = 'button';
-        b.innerHTML = '<span class="lf"><span class="ic">✍️</span><span class="tx"></span></span>';
+        b.innerHTML = '<span class="lf"><span class="ic">✍️</span><span class="tx" style="white-space:normal;overflow:visible;text-align:left;line-height:1.3"></span></span>';
         b.addEventListener('click', function (e) { e.stopPropagation(); location.href = U; });
         var after = nav.querySelector('[data-v="mainspyq"]') || nav.querySelector('[data-v="mainsnew"]') || nav.querySelector('[data-v="mains"]');
         if (after && after.parentNode) after.parentNode.insertBefore(b, after.nextSibling); else nav.appendChild(b);
