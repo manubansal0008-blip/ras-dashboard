@@ -755,3 +755,8 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else setTimeout(start, 0);
 })();
+
+// Interactive layer: news read-tracking/filters/flashcards/quick check, Rajasthan district map, editorial submit -> model answer (/news-interactive.js)
+(function () {
+  try { var s = document.createElement('script'); s.src = '/news-interactive.js?t=' + Math.floor(Date.now() / 600000); s.defer = true; document.head.appendChild(s); } catch (e) {}
+})();
