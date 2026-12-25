@@ -98,11 +98,11 @@
       var first = cards[0]; first.parentNode.insertBefore(bar, first);
     }
     bar.dataset.k = date + LG();
-    if (fresh) bar.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b id="nx-cnt"></b><span style="display:flex;gap:6px"><button class="nx-btn" id="nx-mapbtn">🗺️ ' + L('Rajasthan map', 'राजस्थान मानचित्र') + '</button><a class="nx-btn" href="#nx-quiz" style="text-decoration:none;color:inherit">📝 ' + L('Quick check', 'झटपट जाँच') + '</a></span></div><div class="nx-prog"><i id="nx-pg"></i></div>' +
+    if (fresh) bar.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b id="nx-cnt"></b><span style="display:flex;gap:6px"><button class="nx-btn" id="nx-trkbtn">📚 ' + L('Trackers', 'ट्रैकर') + '</button><button class="nx-btn" id="nx-mapbtn">🗺️ ' + L('Rajasthan map', 'राजस्थान मानचित्र') + '</button><a class="nx-btn" href="#nx-quiz" style="text-decoration:none;color:inherit">📝 ' + L('Quick check', 'झटपट जाँच') + '</a></span></div><div class="nx-prog"><i id="nx-pg"></i></div>' +
       '<div class="nx-chips"><span class="nx-chip" data-f="all">' + L('All', 'सभी') + '</span><span class="nx-chip" data-f="bm">★ ' + L('Saved', 'सेव की हुई') + '</span><span class="nx-chip" data-f="unread">' + L('Unread', 'बिना पढ़ी') + '</span>' +
       topics.map(function (t) { return '<span class="nx-chip" data-f="t:' + esc(t.en) + '">' + esc(HI() ? t.hi : t.en) + '</span>'; }).join('') + '</div>';
     bar.querySelectorAll('.nx-chip').forEach(function (c) { c.onclick = function () { curFilter = c.dataset.f; applyFilter(); }; });
-    if (fresh) bar.querySelector('#nx-mapbtn').onclick = function () { openMap(host, bar); };
+    if (fresh) { bar.querySelector('#nx-mapbtn').onclick = function () { openMap(host, bar); }; bar.querySelector('#nx-trkbtn').onclick = function () { openTrackers(host, bar); }; }
     function updBar() {
       var r = ls(READ, {}); var n = cards.filter(function (c) { return r[c.dataset.nxKey]; }).length;
       var el = bar.querySelector('#nx-cnt'); if (el) el.textContent = L('Read today: ' + n + ' / ' + cards.length, 'आज पढ़ी: ' + n + ' / ' + cards.length) + (n === cards.length ? ' 🎉' : '');
@@ -241,7 +241,7 @@
     list.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function openMap(host, bar) {
-    var box = host.querySelector('.nx-map');
+    var box = host.querySelector('.nx-map:not(.nx-trk)');
     if (box) { box.remove(); return; }
     box = document.createElement('div'); box.className = 'nx-map';
     box.innerHTML = '<b>🗺️ ' + L('Rajasthan news by district', 'ज़िलेवार राजस्थान की ख़बरें') + '</b><div class="small muted">' + L('Tap a district to see every story that mentions it (towns such as Suratgarh count for Sri Ganganagar). Numbers show how many stories.', 'किसी ज़िले पर टैप करें — उससे जुड़ी सभी ख़बरें दिखेंगी (जैसे सूरतगढ़ की ख़बर श्रीगंगानगर में)। संख्या ख़बरों की गिनती है।') + '</div>' +
@@ -263,6 +263,77 @@
       });
       try { m.fitBounds([[23.0, 69.5], [30.2, 78.3]]); } catch (e) {}
     }).catch(function () { box.querySelector('#nx-leaf').innerHTML = '<div class="small muted" style="padding:10px">' + L('Map could not load — use the district list above.', 'मानचित्र लोड नहीं हुआ — ऊपर की ज़िला सूची का उपयोग करें।') + '</div>'; box.querySelector('#nx-leaf').style.height = 'auto'; });
+  }
+
+
+  /* ================= 4. TRACKERS ================= */
+  var TRK = [
+    { id: 'scheme', ic: '📋', en: 'Rajasthan schemes', hi: 'राजस्थान योजना ट्रैकर', raj: true,
+      re: /\b(Yojana|Scheme|Mission|Abhiyan|Policy|Programme|Campaign)\b|(?<![\u0900-\u097F])(?:योजना|मिशन|अभियान|नीति|कार्यक्रम)/ },
+    { id: 'report', ic: '📊', en: 'Reports & indices', hi: 'रिपोर्ट व सूचकांक', raj: false,
+      re: /\b(Index|Indices|Report|Survey|Ranking|Ranked|Survekshan|Census|NFHS|ASER|PLFS)\b|(?<![\u0900-\u097F])(?:सूचकांक|रिपोर्ट|सर्वेक्षण|सर्वेक्षण|रैंकिंग|जनगणना)/ },
+    { id: 'person', ic: '🏅', en: 'Rajasthan persons & awards', hi: 'राजस्थान के व्यक्ति व पुरस्कार', raj: true,
+      re: /\b(Award|Awards|Awarded|Prize|Padma|Ratna|Medal|Medals|Gold|Silver|Bronze|Title|Champion|Honoured|Appointed|Felicitated)\b|(?<![\u0900-\u097F])(?:पुरस्कार|सम्मान|पदक|स्वर्ण|रजत|कांस्य|ख़िताब|खिताब|चैंपियन|नियुक्त|पद्म)/ },
+    { id: 'species', ic: '🐅', en: 'Species & protected areas', hi: 'प्रजातियाँ व संरक्षित क्षेत्र', raj: false,
+      re: /\b(Species|Sanctuary|National Park|Tiger Reserve|Tigers?|Leopards?|Wildlife|Ramsar|Wetland|IUCN|Bustard|Godawan|Cheetahs?|Conservation Reserve|Biodiversity|Birds?|Vultures?|Turtles?|Elephants?|Wolf|Caracal|Chinkara|Blackbuck)\b|(?<![\u0900-\u097F])(?:प्रजाति|अभयारण्य|राष्ट्रीय उद्यान|टाइगर रिज़र्व|बाघ|तेंदुआ|वन्यजीव|रामसर|आर्द्रभूमि|गोडावण|चीता|जैव विविधता|पक्षी|पक्षि|गिद्ध|कछुआ|हाथी|भेड़िया|कैराकल|चिंकारा|काला हिरण)/ }
+  ];
+  var RAJRE = null;
+  function isRajText(st) {
+    if (st.kind === 'raj') return true;
+    if (/Rajasthan|राजस्थान/.test(st.text)) return true;
+    if (!RAJRE) RAJRE = DIST.map(reOf);
+    return RAJRE.some(function (r) { return (r.en && r.en.test(st.text)) || (r.hi && r.hi.test(st.text)); });
+  }
+  function schemeNames(st) {
+    var t = [st.head_en || ''].concat(st.pts_en || []).join(' ');
+    var m = t.match(/(?:\b(?:Mukhyamantri|Pradhan Mantri|PM|Rajasthan|Chief Minister'?s?|Mission|Atal|Indira|Rajiv|Mahatma|Deendayal|Viksit Bharat)\b[\w'’ –-]{0,40}?\b(?:Yojana|Scheme|Mission|Abhiyan|Policy)(?:\s\d{4})?)|(?:\b[A-Z][a-z]+(?:\s[A-Z][\w'’-]+){0,4}\s(?:Yojana|Abhiyan)\b)/g) || [];
+    var seen = {}; return m.map(function (x) { return x.replace(/\s+/g, ' ').trim(); }).filter(function (x) { var k = x.toLowerCase(); if (seen[k] || x.length < 8) return false; seen[k] = 1; return true; }).slice(0, 4);
+  }
+  function trkData(t) {
+    return allStories().filter(function (st) {
+      var inHead = t.re.test((st.head_en || '') + ' ' + (st.head_hi || ''));
+      var nPts = (st.pts_en || []).filter(function (p) { return t.re.test(p); }).length;
+      if (!inHead && nPts < 2) return false;
+      if (t.raj && !isRajText(st)) return false;
+      return true;
+    });
+  }
+  function trkCard(st, t) {
+    var pts = (HI() ? st.pts_hi : st.pts_en).filter(Boolean);
+    var hit = pts.filter(function (p) { return t.re.test(p); }); if (!hit.length) hit = pts;
+    var names = t.id === 'scheme' ? schemeNames(st) : [];
+    return '<div class="card" data-txt="' + esc(((st.head_en || '') + ' ' + (st.head_hi || '') + ' ' + pts.join(' ')).toLowerCase()) + '" data-names="' + esc(names.join('|').toLowerCase()) + '"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><b style="flex:1">' + esc(HI() ? st.head_hi : st.head_en) + '</b><span class="chip">' + (st.kind === 'raj' ? L('Rajasthan Specific', 'राजस्थान विशेष') : esc(HI() ? st.topic_hi : st.topic_en)) + '</span></div><div class="small muted">' + fmtDate(st.date) + '</div>' +
+      (names.length ? '<div class="nx-chips" style="margin-top:4px">' + names.map(function (n) { return '<span class="nx-chip" style="cursor:default;background:#eef6ff;border-color:#bfdbfe">📋 ' + esc(n) + '</span>'; }).join('') + '</div>' : '') +
+      '<ul style="margin:6px 0 0 18px;font-size:13.5px;line-height:1.55">' + hit.slice(0, 4).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div>';
+  }
+  function openTrackers(host, bar, which) {
+    var box = host.querySelector('.nx-trk');
+    if (box && !which) { box.remove(); return; }
+    if (!box) { box = document.createElement('div'); box.className = 'nx-map nx-trk'; bar.insertAdjacentElement('afterend', box); }
+    var cur = which || 'scheme';
+    function draw() {
+      var t = TRK.filter(function (x) { return x.id === cur; })[0]; var data = trkData(t);
+      var counts = {}; TRK.forEach(function (x) { counts[x.id] = x.id === cur ? data.length : null; });
+      var nameIdx = {};
+      if (t.id === 'scheme') data.forEach(function (st) { schemeNames(st).forEach(function (n) { var k = n.toLowerCase(); nameIdx[k] = nameIdx[k] || { n: n, c: 0 }; nameIdx[k].c++; }); });
+      var top = Object.keys(nameIdx).map(function (k) { return nameIdx[k]; }).filter(function (x) { return x.c >= 2; }).sort(function (a, b) { return b.c - a.c; }).slice(0, 24);
+      box.innerHTML = '<b>📚 ' + L('Trackers — all stories so far, sorted automatically', 'ट्रैकर — अब तक की सारी ख़बरें, अपने-आप छँटी हुई') + '</b>' +
+        '<div class="nx-chips">' + TRK.map(function (x) { return '<span class="nx-chip' + (x.id === cur ? ' on' : '') + '" data-t="' + x.id + '">' + x.ic + ' ' + esc(HI() ? x.hi : x.en) + '</span>'; }).join('') + '</div>' +
+        '<div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap"><input id="nx-tq" placeholder="' + L('Search in this tracker…', 'इस ट्रैकर में खोजें…') + '" style="flex:1;min-width:180px;padding:7px 10px;border:1px solid #d9dce5;border-radius:8px"><span class="small muted" id="nx-tn">' + data.length + ' ' + L('stories', 'ख़बरें') + '</span></div>' +
+        (top.length ? '<div class="small muted" style="margin-top:8px">' + L('Schemes that appear most often — tap to filter:', 'सबसे ज़्यादा आई योजनाएँ — टैप कर छाँटें:') + '</div><div class="nx-chips" id="nx-tnames">' + top.map(function (x) { return '<span class="nx-chip" data-n="' + esc(x.n.toLowerCase()) + '">' + esc(x.n) + ' (' + x.c + ')</span>'; }).join('') + '</div>' : '') +
+        '<div class="nx-list" id="nx-tlist">' + (data.length ? data.slice(0, 300).map(function (st) { return trkCard(st, t); }).join('') : '<div class="small muted" style="margin-top:8px">' + L('Nothing yet.', 'अभी कुछ नहीं।') + '</div>') + '</div>';
+      box.querySelectorAll('.nx-chip[data-t]').forEach(function (c) { c.onclick = function () { cur = c.dataset.t; draw(); }; });
+      var q = box.querySelector('#nx-tq'), list = box.querySelector('#nx-tlist'), nSel = '';
+      function filt() {
+        var v = (q.value || '').toLowerCase().trim(), n = 0;
+        list.querySelectorAll('.card').forEach(function (c) { var ok = (!v || c.dataset.txt.indexOf(v) >= 0) && (!nSel || (c.dataset.names || '').split('|').indexOf(nSel) >= 0); c.style.display = ok ? '' : 'none'; if (ok) n++; });
+        box.querySelector('#nx-tn').textContent = n + ' ' + L('stories', 'ख़बरें');
+      }
+      q.oninput = filt;
+      box.querySelectorAll('#nx-tnames .nx-chip').forEach(function (c) { c.onclick = function () { nSel = nSel === c.dataset.n ? '' : c.dataset.n; box.querySelectorAll('#nx-tnames .nx-chip').forEach(function (x) { x.classList.toggle('on', x.dataset.n === nSel); }); filt(); }; });
+    }
+    draw();
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   /* ================= 3. EDITORIAL: SUBMIT -> MODEL ANSWER ================= */
@@ -310,5 +381,5 @@
   function run() { tm = null; try { enhanceNews(); } catch (e) { console.warn('nx news', e); } try { enhanceEditorial(); } catch (e) { console.warn('nx ed', e); } }
   try { new MutationObserver(function () { if (tm) return; tm = setTimeout(run, 400); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
   run();
-  window.rrrNX = { run: run, byDistrict: byDistrict, DIST: DIST };
+  window.rrrNX = { run: run, byDistrict: byDistrict, DIST: DIST, TRK: TRK, trkData: trkData, schemeNames: schemeNames };
 })();
