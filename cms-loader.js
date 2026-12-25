@@ -64,7 +64,7 @@
           '<a href="' + p + '/ras/ras-cut-off/">' + (hi ? 'कट ऑफ' : 'RAS Cut Off') + '</a> · ' +
           '<a href="' + p + '/ras/ras-previous-year-papers/">' + (hi ? 'पिछले प्रश्न-पत्र' : 'Previous Year Papers') + '</a> · ' +
           '<a href="' + p + '/ras/">' + (hi ? 'RAS परीक्षा गाइड' : 'RAS Exam Guide') + '</a> · ' +
-          '<a href="/mains-pyq/">' + (hi ? 'मुख्य परीक्षा PYQ' : 'RAS Mains PYQ') + '</a>';
+          '<a href="/mains-pyq/">' + (hi ? 'मुख्य परीक्षा PYQ' : 'RAS Mains PYQ') + '</a>' + ' · <a href="/mains-practice/">' + (hi ? 'मुख्य परीक्षा अभ्यास प्रश्न' : 'Mains Practice Questions') + '</a>';
         foot.appendChild(s);
       }
       var nav = document.querySelector('nav.nav');
@@ -759,4 +759,40 @@
 // Interactive layer: news read-tracking/filters/flashcards/quick check, Rajasthan district map, editorial submit -> model answer (/news-interactive.js)
 (function () {
   try { var s = document.createElement('script'); s.src = '/news-interactive.js?t=' + Math.floor(Date.now() / 600000); s.defer = true; document.head.appendChild(s); } catch (e) {}
+})();
+
+// Current Affairs Mains Practice Questions (/mains-practice/): sidebar button, mobile sheet item, homepage notice
+(function () {
+  var U = '/mains-practice/';
+  function hi() { return (document.documentElement.lang || '').indexOf('hi') === 0; }
+  function nm() { return hi() ? 'करंट अफ़ेयर्स मुख्य परीक्षा अभ्यास प्रश्न' : 'Current Affairs Mains Practice Questions'; }
+  function add() {
+    try {
+      var nav = document.getElementById('nav'), b = document.getElementById('mpqNav');
+      if (nav && !b) {
+        b = document.createElement('button'); b.id = 'mpqNav'; b.type = 'button';
+        b.innerHTML = '<span class="lf"><span class="ic">✍️</span><span class="tx"></span></span>';
+        b.addEventListener('click', function (e) { e.stopPropagation(); location.href = U; });
+        var after = nav.querySelector('[data-v="mainspyq"]') || nav.querySelector('[data-v="mainsnew"]') || nav.querySelector('[data-v="mains"]');
+        if (after && after.parentNode) after.parentNode.insertBefore(b, after.nextSibling); else nav.appendChild(b);
+      }
+      if (b && b.querySelector('.tx').textContent !== nm()) b.querySelector('.tx').textContent = nm();
+      var pnl = document.getElementById('botsheet-panel'), ref = pnl && pnl.querySelector('[data-pq],[data-mn]');
+      if (ref && !pnl.querySelector('[data-mpq]')) {
+        var it = document.createElement('div'); it.className = ref.className; it.setAttribute('data-mpq', '1'); it.innerHTML = '<span>✍️ ' + nm() + '</span>';
+        it.addEventListener('click', function () { location.href = U; }); ref.parentNode.insertBefore(it, ref.nextSibling);
+      }
+      var home = document.getElementById('view-home'), hero = home && (home.querySelector('.soc-flash') || home.querySelector('.hero'));
+      if (hero && !home.querySelector('.mpq-flash')) {
+        var d = document.createElement('a'); d.className = 'mpq-flash'; d.href = U;
+        d.style.cssText = 'display:block;margin:14px 0;padding:14px 16px;border-radius:12px;background:#fdf3dc;border:1px solid #ecd49a;color:#23252e;text-decoration:none';
+        d.innerHTML = '<b style="font-size:16px">✍️ ' + nm() + ' →</b><div style="font-size:14px">' + (hi() ? 'माहवार प्रश्न, मॉडल उत्तर, समयबद्ध लेखन और लघु टेस्ट' : 'Month-wise questions, model answers, timed writing and mini tests') + '</div>';
+        hero.parentNode.insertBefore(d, hero.nextSibling);
+      }
+    } catch (e) {}
+  }
+  var tm = null;
+  function later() { if (tm) return; tm = setTimeout(function () { tm = null; add(); }, 300); }
+  function start() { add(); try { new MutationObserver(later).observe(document.body, { childList: true, subtree: true }); } catch (e) {} }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
