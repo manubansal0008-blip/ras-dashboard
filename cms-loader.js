@@ -800,7 +800,7 @@
 
 // Channel links row at the end of the homepage. To add Telegram, put its https://t.me/... address in TG.
 (function () {
-  var YT = 'https://www.youtube.com/@RRRSHALA', YT_LIVE = false, TG = ''; // YT_LIVE = true once the channel has videos
+  var YT = 'https://www.youtube.com/@RRRSHALA', YT_LIVE = true, TG = ''; // YT_LIVE = true once the channel has videos
   function hi() { return (document.documentElement.lang || '').indexOf('hi') === 0; }
   function btn(u, bg, t) { return '<a href="' + u + '" target="_blank" rel="noopener" style="display:inline-block;margin:6px 8px 0 0;padding:9px 16px;border-radius:9px;background:' + bg + ';color:#fff;font-weight:700;font-size:14px;text-decoration:none">' + t + '</a>'; }
   function add() {
