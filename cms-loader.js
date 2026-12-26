@@ -800,7 +800,7 @@
 
 // Channel links row at the end of the homepage. To add Telegram, put its https://t.me/... address in TG.
 (function () {
-  var YT = 'https://www.youtube.com/@RRRSHALA', TG = '';
+  var YT = 'https://www.youtube.com/@RRRSHALA', YT_LIVE = false, TG = ''; // YT_LIVE = true once the channel has videos
   function hi() { return (document.documentElement.lang || '').indexOf('hi') === 0; }
   function btn(u, bg, t) { return '<a href="' + u + '" target="_blank" rel="noopener" style="display:inline-block;margin:6px 8px 0 0;padding:9px 16px;border-radius:9px;background:' + bg + ';color:#fff;font-weight:700;font-size:14px;text-decoration:none">' + t + '</a>'; }
   function add() {
@@ -811,7 +811,8 @@
       if (d.getAttribute('data-l') === k) return;
       d.setAttribute('data-l', k);
       d.innerHTML = '<b style="font-size:16px">' + (hi() ? 'RRRSHALA से जुड़ें' : 'Connect with RRRSHALA') + '</b><div>' +
-        btn(YT, '#c4161c', hi() ? '▶ YouTube चैनल' : '▶ YouTube channel') +
+        (YT_LIVE ? btn(YT, '#c4161c', hi() ? '▶ YouTube चैनल' : '▶ YouTube channel') :
+          '<span style="display:inline-block;margin:6px 8px 0 0;padding:9px 16px;border-radius:9px;background:#f3f1ea;border:1px solid #d9d5c8;color:#23252e;font-weight:700;font-size:14px">▶ ' + (hi() ? 'YouTube चैनल: जल्द आ रहा है' : 'YouTube channel: Coming soon') + '</span>') +
         (TG ? btn(TG, '#1d76a8', hi() ? '✈ Telegram चैनल' : '✈ Telegram channel') : '') + '</div>';
     } catch (e) {}
   }
