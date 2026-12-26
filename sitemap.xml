@@ -14291,4 +14291,16 @@
     <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.rrrshala.com/hi/current-affairs/2026-12-26/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rrrshala.com/current-affairs/2026-12-26/"/>
   </url>
+  <url>
+    <loc>https://www.rrrshala.com/explained/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.rrrshala.com/explained/collegium-transparency/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

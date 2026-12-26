@@ -44,6 +44,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   // Only handle our own origin; let everything else hit the network directly.
   if (url.origin !== self.location.origin) return;
+  if (/\.mp4$/.test(url.pathname)) return; // videos stream straight from the network
 
   // HTML: network-first so fresh daily content wins; offline -> cached shell.
   if (isHTML(req)) {
