@@ -796,3 +796,27 @@
   function start() { add(); try { new MutationObserver(later).observe(document.body, { childList: true, subtree: true }); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+
+// Channel links row at the end of the homepage. To add Telegram, put its https://t.me/... address in TG.
+(function () {
+  var YT = 'https://www.youtube.com/@RRRSHALA', TG = '';
+  function hi() { return (document.documentElement.lang || '').indexOf('hi') === 0; }
+  function btn(u, bg, t) { return '<a href="' + u + '" target="_blank" rel="noopener" style="display:inline-block;margin:6px 8px 0 0;padding:9px 16px;border-radius:9px;background:' + bg + ';color:#fff;font-weight:700;font-size:14px;text-decoration:none">' + t + '</a>'; }
+  function add() {
+    try {
+      var home = document.getElementById('view-home'); if (!home || !home.querySelector('.hero')) return;
+      var d = home.querySelector('.chan-row'), k = hi() ? 'hi' : 'en';
+      if (!d) { d = document.createElement('div'); d.className = 'chan-row'; d.style.cssText = 'margin:16px 0;padding:14px 16px;border-radius:12px;background:#fff;border:1px solid #e4e2da;color:#23252e'; home.appendChild(d); }
+      if (d.getAttribute('data-l') === k) return;
+      d.setAttribute('data-l', k);
+      d.innerHTML = '<b style="font-size:16px">' + (hi() ? 'RRRSHALA से जुड़ें' : 'Connect with RRRSHALA') + '</b><div>' +
+        btn(YT, '#c4161c', hi() ? '▶ YouTube चैनल' : '▶ YouTube channel') +
+        (TG ? btn(TG, '#1d76a8', hi() ? '✈ Telegram चैनल' : '✈ Telegram channel') : '') + '</div>';
+    } catch (e) {}
+  }
+  var tm = null;
+  function later() { if (tm) return; tm = setTimeout(function () { tm = null; add(); }, 300); }
+  function start() { add(); try { new MutationObserver(later).observe(document.body, { childList: true, subtree: true }); } catch (e) {} }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
