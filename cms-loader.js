@@ -808,7 +808,7 @@
       if (!d) { d = document.createElement('a'); d.className = 'expl-flash'; d.href = '/explained/collegium-transparency/'; d.style.cssText = 'display:flex;gap:14px;align-items:center;margin:14px 0;padding:12px 14px;border-radius:12px;background:#23252e;color:#fff;text-decoration:none'; hero.parentNode.insertBefore(d, hero.nextSibling); }
       if (d.getAttribute('data-l') === k) return;
       d.setAttribute('data-l', k);
-      d.innerHTML = '<img src="/explained/collegium-transparency/poster.jpg" alt="" style="width:128px;border-radius:8px;flex:none"><div><b style="font-size:16px;color:#f3c97a">▶ Explained · ' + (hi() ? 'नई वीडियो सीरीज़' : 'New video series') + '</b><div style="font-size:14px">' + (hi() ? 'कॉलेजियम: नियुक्ति के कारण क्यों नहीं बताए जाते?' : 'Collegium: why are the reasons for appointments not disclosed?') + '</div></div>';
+      d.innerHTML = '<img src="/explained/collegium-transparency/thumbnail.jpg" alt="" style="width:128px;border-radius:8px;flex:none"><div><b style="font-size:16px;color:#f3c97a">▶ Explained · ' + (hi() ? 'नई वीडियो सीरीज़' : 'New video series') + '</b><div style="font-size:14px">' + (hi() ? 'कॉलेजियम: नियुक्ति के कारण क्यों नहीं बताए जाते?' : 'Collegium: why are the reasons for appointments not disclosed?') + '</div></div>';
     } catch (e) {}
   }
   var tm = null;
