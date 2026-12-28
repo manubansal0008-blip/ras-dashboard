@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://www.rrrshala.com/sitemap.xml
+Sitemap: https://www.rrrshala.com/sitemap-videos.xml
