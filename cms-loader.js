@@ -805,10 +805,10 @@
     try {
       var home = document.getElementById('view-home'), hero = home && home.querySelector('.hero'); if (!hero) return;
       var k = hi() ? 'hi' : 'en', d = home.querySelector('.expl-flash');
-      if (!d) { d = document.createElement('a'); d.className = 'expl-flash'; d.href = '/explained/aravali-100-meter/'; d.style.cssText = 'display:flex;gap:14px;align-items:center;margin:14px 0;padding:12px 14px;border-radius:12px;background:#23252e;color:#fff;text-decoration:none'; hero.parentNode.insertBefore(d, hero.nextSibling); }
+      if (!d) { d = document.createElement('a'); d.className = 'expl-flash'; d.href = '/explained/godawan-r7/'; d.style.cssText = 'display:flex;gap:14px;align-items:center;margin:14px 0;padding:12px 14px;border-radius:12px;background:#23252e;color:#fff;text-decoration:none'; hero.parentNode.insertBefore(d, hero.nextSibling); }
       if (d.getAttribute('data-l') === k) return;
       d.setAttribute('data-l', k);
-      d.innerHTML = '<img src="/explained/aravali-100-meter/thumbnail.jpg" alt="" style="width:128px;border-radius:8px;flex:none"><div><b style="font-size:16px;color:#f3c97a">▶ Explained · ' + (hi() ? 'नया वीडियो' : 'New video') + '</b><div style="font-size:14px">' + (hi() ? 'अरावली का आधा पहाड़ गायब कैसे हुआ? 100 मीटर नियम की कहानी' : 'Aravalli: how did half a hill disappear? The 100-metre rule') + '</div></div>';
+      d.innerHTML = '<img src="/explained/godawan-r7/thumbnail.jpg" alt="" style="width:128px;border-radius:8px;flex:none"><div><b style="font-size:16px;color:#f3c97a">▶ Explained · ' + (hi() ? 'नया वीडियो' : 'New video') + '</b><div style="font-size:14px">' + (hi() ? 'गोडावण R7: 40 दिन की आज़ादी, फिर मौत। असली कातिल कौन?' : 'Godawan R7: 40 days of freedom, then death. Who was to blame?') + '</div></div>';
     } catch (e) {}
   }
   var tm = null;
