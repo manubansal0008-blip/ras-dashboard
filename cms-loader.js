@@ -761,6 +761,11 @@
   try { var s = document.createElement('script'); s.src = '/news-interactive.js?t=' + Math.floor(Date.now() / 600000); s.defer = true; document.head.appendChild(s); } catch (e) {}
 })();
 
+// Coloured cards for Today's News and Rajasthan Specific (/news-style.js)
+(function () {
+  try { var s = document.createElement('script'); s.src = '/news-style.js?t=' + Math.floor(Date.now() / 600000); s.defer = true; document.head.appendChild(s); } catch (e) {}
+})();
+
 // Current Affairs Mains Practice Questions (/mains-practice/): sidebar button, mobile sheet item, homepage notice
 (function () {
   var U = '/mains-practice/';
