@@ -42,7 +42,7 @@
   ].join('');
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
-  var NUM = /(₹\s?[\d,.]+(?:\s?(?:lakh|crore|billion|million|trillion|लाख|करोड़|अरब))?|\$\s?[\d,.]+(?:\s?(?:billion|million|trillion|bn|अरब))?|€\s?[\d,.]+(?:\s?(?:billion|bn|अरब))?|\b\d[\d,.]*\s?(?:%|per cent|प्रतिशत|km|किमी|MW|GW|GWh|ha|हेक्टेयर|crore|करोड़|lakh|लाख|billion|million|अरब|years?|वर्ष|days?|दिन)|\b(?:19|20)\d{2}(?:-\d{2})?\b)/g;
+  var NUM = /(₹\s?[\d,.]+(?:\s?(?:lakh|crore|billion|million|trillion|लाख|करोड़|अरब))?|\$\s?[\d,.]+(?:\s?(?:billion|million|trillion|bn|अरब))?|€\s?[\d,.]+(?:\s?(?:billion|bn|अरब))?|\b\d[\d,.]*\s?(?:%|per cent|प्रतिशत|km|किमी|MW|GW|GWh|ha|हेक्टेयर|crore|करोड़|lakh|लाख|billion|million|अरब|years?|वर्ष|days?|दिन)|\b\d{1,2}\s(?:January|February|March|April|May|June|July|August|September|October|November|December|जनवरी|फ़रवरी|फरवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितंबर|अक्तूबर|अक्टूबर|नवंबर|दिसंबर)(?:\s(?:19|20)\d{2})?|\b(?:19|20)\d{2}(?:-\d{2})?\b)/g;
 
   function markNums(li) {
     var w = document.createTreeWalker(li, NodeFilter.SHOW_TEXT, null, false), nodes = [], n;
@@ -70,7 +70,7 @@
       if (!ul) return;
       card.dataset.ns = '1';
       var chip = card.querySelector('.chip');
-      var c = pick(raj ? 'rajasthan ' + (chip ? chip.textContent : '') : (chip ? chip.textContent : '') + ' ' + (b ? b.textContent : ''));
+      var c = raj ? pick('rajasthan') : pick(chip ? chip.textContent : ''); if (!raj && c === DEF && b) c = pick(b.textContent);
       card.style.setProperty('--ns-c', c[0]); card.style.setProperty('--ns-t', c[1]);
       card.classList.add('ns-card');
       var h = card.querySelector('h3') || b; if (h) h.classList.add('ns-head');
