@@ -113,7 +113,7 @@ def page(sec, d, hi, n, body, prev, also):
     al = ''
     if also:
         al = f'<p class="alsofor">{"इसी तिथि हेतु भी" if hi else "Also for this date"}: ' + ' · '.join(f'<a href="{url(s, d, hi)}">{t}</a>' for s, t in also) + '</p>'
-    h += nav + al + f'\n<p class="crumb"><a href="{B}/{"hi/" if hi else ""}{sec}/">{c["all"]}</a></p></div></body></html>'
+    h += nav + al + f'\n<p class="crumb"><a href="{B}/{"hi/" if hi else ""}{sec}/">{c["all"]}</a></p></div><script src="/news-style.js" defer></script></body></html>'
     return h
 
 def news_body(z, hi):
@@ -121,7 +121,7 @@ def news_body(z, hi):
     for it in z['digest']:
         pts = ''.join(f'<li>{E(p)}</li>' for p in it.get('points' + k) or it.get('points_en') or [])
         out.append(f'<div class="card"><span class="qtag">{E(it.get("topic" + k) or it.get("topic_en"))}</span><h3 style="margin:0 0 6px">{E(it.get("head" + k) or it.get("head_en"))}</h3><ul>{pts}</ul></div>')
-    return '\n'.join(out)
+    return '<div class="ns-host">' + '\n'.join(out) + '</div>'
 
 def quiz_body(z, hi):
     out = []

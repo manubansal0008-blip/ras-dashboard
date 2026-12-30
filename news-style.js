@@ -19,12 +19,12 @@
   function pick(t) { for (var i = 0; i < PAL.length; i++) if (PAL[i][0].test(t)) return [PAL[i][1], PAL[i][2]]; return DEF; }
 
   var css = [
-    '#newsbody,#rsbody{counter-reset:nsn}',
+    '#newsbody,#rsbody,#latest-en,#latest-hi,.ns-host{counter-reset:nsn}',
     '.ns-card{border-left:6px solid var(--ns-c)!important;background:linear-gradient(100deg,var(--ns-t) 0,#fff 55%)!important;box-shadow:0 2px 10px rgba(15,23,42,.06)!important;border-radius:14px!important;transition:transform .15s,box-shadow .15s}',
     '.ns-card:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(15,23,42,.10)!important}',
     '.ns-card .ns-head{color:#0f172a;font-size:15.5px;line-height:1.4;display:block}',
     '.ns-card .ns-head::before{counter-increment:nsn;content:counter(nsn);display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:50%;background:var(--ns-c);color:#fff;font-size:12px;font-weight:700;margin-right:8px;vertical-align:1px}',
-    '.ns-card .chip{background:var(--ns-c)!important;color:#fff!important;border-color:var(--ns-c)!important;font-weight:600;white-space:nowrap}',
+    '.ns-card .chip,.ns-card .qtag{background:var(--ns-c)!important;color:#fff!important;border-color:var(--ns-c)!important;font-weight:600;white-space:nowrap}',
     '.ns-card ul{list-style:none!important;margin:10px 0 6px 0!important;padding:0!important}',
     '.ns-card ul>li{position:relative;padding:6px 8px 6px 26px;margin:4px 0;border-radius:8px;line-height:1.6}',
     '.ns-card ul>li::before{content:"";position:absolute;left:9px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--ns-c);opacity:.75}',
@@ -101,7 +101,7 @@
       if (b && !ul && card.children.length === 1 && /News digest|समाचार सार/.test(b.textContent)) { card.dataset.ns = '1'; card.classList.add('ns-banner'); return; }
       if (!ul) return;
       card.dataset.ns = '1';
-      var chip = card.querySelector('.chip');
+      var chip = card.querySelector('.chip,.qtag');
       var c = raj ? pick('rajasthan') : pick(chip ? chip.textContent : ''); if (!raj && c === DEF && b) c = pick(b.textContent);
       card.style.setProperty('--ns-c', c[0]); card.style.setProperty('--ns-t', c[1]);
       card.classList.add('ns-card');
@@ -117,7 +117,7 @@
     });
   }
   var tm = null;
-  function run() { tm = null; style(document.getElementById('newsbody'), false); style(document.getElementById('rsbody'), true); }
+  function run() { tm = null; style(document.getElementById('newsbody'), false); style(document.getElementById('rsbody'), true); style(document.getElementById('latest-en'), false); style(document.getElementById('latest-hi'), false); [].slice.call(document.querySelectorAll('.ns-host')).forEach(function (h) { style(h, false); }); }
   try { new MutationObserver(function () { if (tm) return; tm = setTimeout(run, 650); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
   run();
 })();
