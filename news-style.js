@@ -34,7 +34,7 @@
     '.ns-card ul>li.ns-k{background:#fff!important;border:1px solid #e2e8f0;border-left:4px solid var(--k);padding:9px 12px 9px 14px;margin:9px 0;font-weight:400}',
     '.ns-card ul>li.ns-k::before{display:none}',
     '.ns-card ul>li.ns-k .ns-lab{display:inline-block;color:#fff;background:var(--k);border-radius:6px;padding:1px 9px;margin-right:7px;font-size:12.5px;letter-spacing:.2px}',
-    '.ns-k-what{--k:#2563eb}.ns-k-who{--k:#7c3aed}.ns-k-where{--k:#0d9488}.ns-k-why{--k:#d97706}.ns-k-how{--k:#059669}',
+    '.ns-k-what{--k:#2563eb}.ns-k-who{--k:#7c3aed}.ns-k-where{--k:#0d9488}.ns-k-why{--k:#d97706}.ns-k-how{--k:#059669}.ns-k-gk{--k:#475569}',
     '.ns-card ul>li.ns-k-q{--k:#1e3a8a;background:#eef2ff!important;border:1px solid #c7d2fe;border-left:4px solid #1e3a8a;margin-top:16px;font-weight:600;color:#1e1b4b}',
     '.ns-card ul>li.ns-k-fr{--k:#334155;background:#f8fafc!important;border:1px dashed #94a3b8;border-left:4px solid #334155}',
     '.ns-fr-line{display:block;padding:4px 0 4px 10px;margin-top:4px;border-left:2px solid #cbd5e1}',
@@ -108,7 +108,7 @@
       var h = card.querySelector('h3') || b; if (h) h.classList.add('ns-head');
       [].slice.call(ul.children).forEach(function (li, i) {
         if (li.dataset.ns) return; li.dataset.ns = '1';
-        if (/^\s*(Static GK|स्थैतिक GK)\s*:/.test(li.textContent)) return;
+        if (/^\s*(Static GK|स्थैतिक GK)\s*:/.test(li.textContent)) { if (host.id === 'newsbody' || host.id === 'rsbody') return; li.classList.add('ns-k', 'ns-k-gk'); var g = li.firstChild; if (g && g.nodeType === 3) { var gm = g.nodeValue.match(/^(\s*(?:Static GK|स्थैतिक GK)\s*:\s)/); if (gm) { var gs = document.createElement('span'); gs.className = 'ns-lab'; gs.textContent = gm[1]; g.nodeValue = g.nodeValue.slice(gm[1].length); li.insertBefore(gs, g); } } markNums(li); return; }
         var k = keyOf(li.textContent);
         if (k) { cleanLabel(li); li.classList.add('ns-k', 'ns-k-' + k); markLabel(li); if (k === 'fr') splitFramework(li); if (k !== 'q') markNums(li); return; }
         if (i === 0) li.classList.add('ns-lead');
