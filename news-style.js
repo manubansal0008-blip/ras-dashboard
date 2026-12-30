@@ -82,7 +82,7 @@
   function splitFramework(li) {
     var lab = li.querySelector('.ns-lab'); if (!lab) return;
     var rest = li.textContent.slice(lab.textContent.length);
-    var parts = rest.split(/\s(?=(?:[A-F]\.\s)|(?:Conclusion|निष्कर्ष)\b)/);
+    var parts = rest.split(/\s(?=(?:[A-F]\.\s)|(?:Conclusion|निष्कर्ष))/);
     if (parts.length < 2) return;
     var h = '';
     parts.forEach(function (p) {
