@@ -31,6 +31,14 @@
     '.ns-card ul>li.ns-lead{background:#fff;border:1px solid var(--ns-c);border-left-width:4px;font-weight:500;color:#0f172a}',
     '.ns-card ul>li.ns-lead::before{background:var(--ns-c);opacity:1}',
     '.ns-card ul>li:nth-child(even):not(.ns-lead){background:rgba(255,255,255,.65)}',
+    '.ns-card ul>li.ns-k{background:#fff!important;border:1px solid #e2e8f0;border-left:4px solid var(--k);padding:9px 12px 9px 14px;margin:9px 0;font-weight:400}',
+    '.ns-card ul>li.ns-k::before{display:none}',
+    '.ns-card ul>li.ns-k .ns-lab{display:inline-block;color:#fff;background:var(--k);border-radius:6px;padding:1px 9px;margin-right:7px;font-size:12.5px;letter-spacing:.2px}',
+    '.ns-k-what{--k:#2563eb}.ns-k-who{--k:#7c3aed}.ns-k-where{--k:#0d9488}.ns-k-why{--k:#d97706}.ns-k-how{--k:#059669}',
+    '.ns-card ul>li.ns-k-q{--k:#1e3a8a;background:#eef2ff!important;border:1px solid #c7d2fe;border-left:4px solid #1e3a8a;margin-top:16px;font-weight:600;color:#1e1b4b}',
+    '.ns-card ul>li.ns-k-fr{--k:#334155;background:#f8fafc!important;border:1px dashed #94a3b8;border-left:4px solid #334155}',
+    '.ns-fr-line{display:block;padding:4px 0 4px 10px;margin-top:4px;border-left:2px solid #cbd5e1}',
+    '.ns-fr-line b{color:#1e3a8a}',
     '.ns-num{font-weight:700;color:var(--ns-c);background:var(--ns-t);border-radius:5px;padding:0 3px;white-space:nowrap}',
     '.ns-lab{font-weight:700;color:var(--ns-c)}',
     '.ns-card .nx-gk li{border-color:var(--ns-c)!important;background:var(--ns-t)!important}',
@@ -57,9 +65,33 @@
   }
   function markLabel(li) {
     var fc = li.firstChild; if (!fc || fc.nodeType !== 3) return;
-    var m = fc.nodeValue.match(/^(\s*[^:।.]{2,42}:\s)/); if (!m || /Static GK|स्थैतिक GK/.test(m[1])) return;
+    var m = fc.nodeValue.match(/^(\s*[^:।]{2,48}:\s)/); if (!m || /Static GK|स्थैतिक GK/.test(m[1])) return;
     var sp = document.createElement('span'); sp.className = 'ns-lab'; sp.textContent = m[1];
     fc.nodeValue = fc.nodeValue.slice(m[1].length); li.insertBefore(sp, fc);
+  }
+  var KEYS = [
+    ['what', /^\s*(What|क्या)\s*:/], ['who', /^\s*(Who|कौन)\s*:/], ['where', /^\s*(Where|कहाँ|कहां)[^:]{0,12}:/],
+    ['why', /^\s*(Why|क्यों)[^:]{0,14}:/], ['how', /^\s*(How|कैसे)[^:]{0,18}:/],
+    ['q', /^\s*(Mains question|Mains प्रश्न)[^:]{0,24}:/], ['fr', /^\s*(Answer framework|उत्तर का ढाँचा)\s*:/]
+  ];
+  function keyOf(t) { for (var i = 0; i < KEYS.length; i++) if (KEYS[i][1].test(t)) return KEYS[i][0]; return ''; }
+  function cleanLabel(li) {
+    var fc = li.firstChild; if (fc && fc.nodeType === 3) fc.nodeValue = fc.nodeValue.replace(/\s*\((?:Secure Synopsis|सिक्योर सिनॉप्सिस)\)/, '');
+  }
+  function esc(x) { return x.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+  function splitFramework(li) {
+    var lab = li.querySelector('.ns-lab'); if (!lab) return;
+    var rest = li.textContent.slice(lab.textContent.length);
+    var parts = rest.split(/\s(?=(?:[A-F]\.\s)|(?:Conclusion|निष्कर्ष)\b)/);
+    if (parts.length < 2) return;
+    var h = '';
+    parts.forEach(function (p) {
+      p = p.trim(); if (!p) return;
+      var m = p.match(/^([A-F]\.|Conclusion|निष्कर्ष|Intro|परिचय)/);
+      h += '<span class="ns-fr-line">' + (m ? '<b>' + esc(m[1]) + '</b>' + esc(p.slice(m[1].length)) : esc(p)) + '</span>';
+    });
+    while (lab.nextSibling) li.removeChild(lab.nextSibling);
+    li.insertAdjacentHTML('beforeend', h);
   }
   function style(host, raj) {
     if (!host) return;
@@ -76,8 +108,10 @@
       var h = card.querySelector('h3') || b; if (h) h.classList.add('ns-head');
       [].slice.call(ul.children).forEach(function (li, i) {
         if (li.dataset.ns) return; li.dataset.ns = '1';
-        if (i === 0) li.classList.add('ns-lead');
         if (/^\s*(Static GK|स्थैतिक GK)\s*:/.test(li.textContent)) return;
+        var k = keyOf(li.textContent);
+        if (k) { cleanLabel(li); li.classList.add('ns-k', 'ns-k-' + k); markLabel(li); if (k === 'fr') splitFramework(li); if (k !== 'q') markNums(li); return; }
+        if (i === 0) li.classList.add('ns-lead');
         markLabel(li); markNums(li);
       });
     });
