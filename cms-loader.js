@@ -810,10 +810,10 @@
     try {
       var home = document.getElementById('view-home'), hero = home && home.querySelector('.hero'); if (!hero) return;
       var k = hi() ? 'hi' : 'en', d = home.querySelector('.expl-flash');
-      if (!d) { d = document.createElement('a'); d.className = 'expl-flash'; d.href = '/explained/godawan-r7/'; d.style.cssText = 'display:flex;gap:14px;align-items:center;margin:14px 0;padding:12px 14px;border-radius:12px;background:#23252e;color:#fff;text-decoration:none'; hero.parentNode.insertBefore(d, hero.nextSibling); }
+      if (!d) { d = document.createElement('a'); d.className = 'expl-flash'; d.href = '/explained/cuba-america/'; d.style.cssText = 'display:flex;gap:14px;align-items:center;margin:14px 0;padding:12px 14px;border-radius:12px;background:#23252e;color:#fff;text-decoration:none'; hero.parentNode.insertBefore(d, hero.nextSibling); }
       if (d.getAttribute('data-l') === k) return;
       d.setAttribute('data-l', k);
-      d.innerHTML = '<img src="/explained/godawan-r7/thumbnail.jpg?v=2" alt="" style="width:128px;border-radius:8px;flex:none"><div><b style="font-size:16px;color:#f3c97a">▶ Explained · ' + (hi() ? 'नया वीडियो' : 'New video') + '</b><div style="font-size:14px">' + (hi() ? 'ना लोमड़ी, ना शिकारी! तो गोडावण R7 को किसने मारा?' : 'Not a fox, not a hunter. So who killed Godawan R7?') + '</div></div>';
+      d.innerHTML = '<img src="/explained/cuba-america/thumbnail.jpg" alt="" style="width:128px;border-radius:8px;flex:none"><div><b style="font-size:16px;color:#f3c97a">▶ Explained · ' + (hi() ? 'नया वीडियो' : 'New video') + '</b><div style="font-size:14px">' + (hi() ? 'क्यूबा से इतना क्यों चिढ़ता है अमेरिका? भारत की रोटी से बम तक की कहानी' : 'Why is America so angry with Cuba? From the Bread of India to bombs') + '</div></div>';
     } catch (e) {}
   }
   var tm = null;

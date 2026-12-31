@@ -3,6 +3,8 @@ links between the videos, and sitemap-videos.xml. Safe to run again after a new 
 import re,json,html,os,glob
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));B='https://www.rrrshala.com'
 P={
+'cuba-america':dict(t='क्यूबा से इतना क्यों चिढ़ता है अमेरिका? US Cuba Conflict 2026 हिंदी में | RRRSHALA',k='क्यूबा अमेरिका विवाद, US Cuba conflict, क्यूबा मिसाइल संकट, Cuban Missile Crisis, Bread of India, हवाना हमला 2026, रणनीतिक स्वायत्तता, UPSC, RAS',
+ f=['क्यूबा की राजधानी: हवाना। अमेरिका के फ्लोरिडा से दूरी करीब 150 किमी।','1959: फिदेल कास्त्रो की क्रांति, बतिस्ता सरकार का पतन।','1961: बे ऑफ पिग्स, अमेरिका समर्थित 1,400 से ज़्यादा लड़ाकों का नाकाम अभियान।','अक्टूबर 1962: क्यूबा मिसाइल संकट, 13 दिन। अमेरिका और सोवियत संघ के बीच।','1992: भारत ने 10,000 टन गेहूँ और 10,000 टन चावल भेजा, जिसे “भारत की रोटी” (Bread of India) कहा गया।','28 अक्टूबर 2026: संयुक्त राष्ट्र महासभा में क्यूबा पर आर्थिक रोक हटाने का प्रस्ताव पास, भारत ने पक्ष में वोट दिया।','28 दिसंबर 2026: हवाना के बंदरगाह पर अमेरिकी हमला।','कोबाल्ट भंडार में क्यूबा दुनिया में पाँचवें स्थान पर (USGS)।']),
 'godawan-r7':dict(t='गोडावण R7 को किसने मारा? Great Indian Bustard की सच्ची कहानी | RRRSHALA',k='गोडावण, Godawan, Great Indian Bustard, राजस्थान का राज्य पक्षी, R7, जैसलमेर, RAS, RPSC, राजस्थान GK',
  f=['गोडावण (Great Indian Bustard) राजस्थान का राज्य पक्षी है।','IUCN स्थिति: अति संकटग्रस्त (Critically Endangered)।','वन्यजीव संरक्षण अधिनियम 1972 की अनुसूची 1 में शामिल।','प्रजनन केंद्र: सम और रामदेवरा, जैसलमेर।','थार में बिजली की लाइनों से टकराकर हर साल करीब 18 मौतें (वैज्ञानिक अनुमान)।','सुप्रीम कोर्ट, 19 दिसंबर 2025: राजस्थान में 250 किमी सबसे ज़रूरी लाइनें ज़मीन के नीचे डालने का निर्देश।']),
 'aravali-100-meter':dict(t='अरावली का 100 मीटर नियम क्या है? आधा पहाड़ गायब कैसे हुआ | RRRSHALA',k='अरावली, Aravalli, 100 मीटर नियम, सुप्रीम कोर्ट, खनन, गुरु शिखर, RAS, RPSC, राजस्थान GK',
@@ -49,5 +51,5 @@ p=f'{R}/explained/index.html';s=open(p,encoding='utf8').read()
 c={'@context':'https://schema.org','@type':'CollectionPage','name':'RRRSHALA Explained','url':B+'/explained/','inLanguage':'hi','mainEntity':{'@type':'ItemList','itemListElement':[{'@type':'ListItem','position':i+1,'url':f'{B}/explained/{k}/','name':D[k]['hi']} for i,k in enumerate(P)]}}
 s=re.sub(r'(<script type="application/ld\+json">).*?(</script>)',lambda m:m[1]+json.dumps(c,ensure_ascii=False)+m[2],s,count=1,flags=re.S)
 s=re.sub(r'<title>.*?</title>','<title>Explained: राजस्थान और भारत के बड़े मुद्दे आसान हिंदी में | RAS, RPSC | RRRSHALA</title>',s,count=1)
-s=s.replace('RRRSHALA की Explained सीरीज़: संपादकीय और समसामयिक विषयों का विस्तृत वीडियो विश्लेषण, RAS Mains के लिए।','गोडावण, अरावली, परिसीमन और कॉलेजियम जैसे बड़े मुद्दे कहानी की तरह, आसान हिंदी में। RAS, RPSC और राजस्थान GK की तैयारी के लिए मुफ़्त Explained वीडियो।')
+s=s.replace('RRRSHALA की Explained सीरीज़: संपादकीय और समसामयिक विषयों का विस्तृत वीडियो विश्लेषण, RAS Mains के लिए।','क्यूबा–अमेरिका, गोडावण, अरावली, परिसीमन और कॉलेजियम जैसे बड़े मुद्दे कहानी की तरह, आसान हिंदी में। RAS, RPSC और राजस्थान GK की तैयारी के लिए मुफ़्त Explained वीडियो।')
 open(p,'w',encoding='utf8').write(s)
